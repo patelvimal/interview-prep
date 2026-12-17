@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Staff-Level Interview + AI Skillset — 13-Week Interactive Tracker</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg-card: #161923;
+    --bg-elev: #1e2230;
+    --bg-hover: #24293a;
+    --border: #2a3042;
+    --text: #e6e9f2;
+    --text-muted: #9aa3b8;
+    --accent: #6c8cff;
+    --accent-soft: rgba(108, 140, 255, 0.14);
+    --green: #34d399;
+    --green-soft: rgba(52, 211, 153, 0.14);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.14);
+    --purple: #a78bfa;
+    --purple-soft: rgba(167, 139, 250, 0.15);
+    --pink: #f472b6;
+    --pink-soft: rgba(244, 114, 182, 0.15);
+    --cyan: #38bdf8;
+    --cyan-soft: rgba(56, 189, 248, 0.15);
+    --red: #f87171;
+    --red-soft: rgba(248, 113, 113, 0.15);
+    --code-bg: #0b0d13;
+    --radius: 10px;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  }
+  [data-theme="light"] {
+    --bg: #f4f6fb;
+    --bg-card: #ffffff;
+    --bg-elev: #eef1f8;
+    --bg-hover: #e5eaf5;
+    --border: #d7deec;
+    --text: #182033;
+    --text-muted: #5a657d;
+    --accent: #3b5bdb;
+    --accent-soft: rgba(59, 91, 219, 0.1);
+    --green: #0ca678;
+    --green-soft: rgba(12, 166, 120, 0.12);
+    --amber: #d97706;
+    --amber-soft: rgba(217, 119, 6, 0.12);
+    --purple: #7c3aed;
+    --purple-soft: rgba(124, 58, 237, 0.12);
+    --pink: #db2777;
+    --pink-soft: rgba(219, 39, 119, 0.12);
+    --cyan: #0284c7;
+    --cyan-soft: rgba(2, 132, 199, 0.12);
+    --red: #dc2626;
+    --red-soft: rgba(220, 38, 38, 0.12);
+    --code-bg: #f1f4fa;
+    --shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; line-height: 1.5; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--bg-card); border-bottom: 1px solid var(--border);
+    padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand h1 { font-size: 1.05rem; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+  .brand .sub { font-size: 0.78rem; color: var(--text-muted); }
+  .progress-pill {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg-elev); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+  }
+  .progress-bar-mini { width: 90px; height: 7px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .progress-bar-mini > div { height: 100%; background: var(--green); transition: width 0.2s ease; }
+
+  .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .btn {
+    background: var(--bg-elev); color: var(--text); border: 1px solid var(--border);
+    padding: 6px 11px; border-radius: 7px; font-size: 0.8rem; font-weight: 500;
+    cursor: pointer; transition: background 0.15s, border-color 0.15s;
+  }
+  .btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.primary:hover { opacity: 0.92; }
+  .btn.danger { color: var(--red); }
+  .btn.danger:hover { border-color: var(--red); background: var(--red-soft); }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 4px; padding: 0 20px; background: var(--bg-card);
+    border-bottom: 1px solid var(--border); overflow-x: auto;
+  }
+  .tab {
+    padding: 10px 14px; font-size: 0.86rem; font-weight: 600; color: var(--text-muted);
+    border: none; background: transparent; cursor: pointer;
+    border-bottom: 2px solid transparent; white-space: nowrap;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* Layout */
+  .app { max-width: 1320px; margin: 0 auto; padding: 18px 20px 60px; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .tracker-layout { display: grid; grid-template-columns: 230px 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 860px) { .tracker-layout { grid-template-columns: 1fr; } .sidebar { position: static !important; } }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky; top: 112px; background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px; max-height: calc(100vh - 130px); overflow-y: auto;
+  }
+  .sidebar h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 4px 6px 8px; }
+  .week-nav-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 9px; border-radius: 7px; font-size: 0.82rem; cursor: pointer;
+    color: var(--text); border: 1px solid transparent; margin-bottom: 3px;
+  }
+  .week-nav-item:hover { background: var(--bg-hover); }
+  .week-nav-item.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .week-nav-item .pct { font-size: 0.74rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .week-nav-item .pct.done { color: var(--green); font-weight: 700; }
+
+  /* Filters */
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 10px 14px; margin-bottom: 14px;
+  }
+  .search-input {
+    background: var(--bg-elev); color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 7px 11px; font-size: 0.85rem; min-width: 220px; flex: 1;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pill {
+    padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+    border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-muted); cursor: pointer;
+  }
+  .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .week-header {
+    display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
+  }
+  .week-header h2 { margin: 0 0 4px; font-size: 1.1rem; }
+  .week-meta { font-size: 0.82rem; color: var(--text-muted); }
+  .week-progress-box { text-align: right; min-width: 130px; }
+  .week-progress-box .num { font-size: 0.85rem; font-weight: 700; }
+
+  .day-block { margin-bottom: 12px; }
+  .day-title {
+    font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--text-muted); margin: 10px 0 6px; display: flex; align-items: center; gap: 8px;
+  }
+  .day-title.gate { color: var(--amber); }
+
+  .task-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 10px; border-radius: 7px; border: 1px solid transparent;
+    transition: background 0.12s; cursor: pointer;
+  }
+  .task-row:hover { background: var(--bg-hover); }
+  .task-row.checked { opacity: 0.62; }
+  .task-row.checked .task-text { text-decoration: line-through; }
+  .task-row input[type="checkbox"] {
+    margin-top: 3px; width: 17px; height: 17px; accent-color: var(--green); cursor: pointer; flex-shrink: 0;
+  }
+  .task-text { font-size: 0.88rem; flex: 1; }
+
+  /* Badges */
+  .badge {
+    display: inline-block; padding: 1px 7px; border-radius: 5px; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.03em; margin-right: 6px; vertical-align: 1px;
+  }
+  .b-DSA { background: var(--accent-soft); color: var(--accent); }
+  .b-HLD { background: var(--purple-soft); color: var(--purple); }
+  .b-AI  { background: var(--green-soft); color: var(--green); }
+  .b-LLD { background: var(--cyan-soft); color: var(--cyan); }
+  .b-MOCK { background: var(--pink-soft); color: var(--pink); }
+  .b-BEH { background: var(--amber-soft); color: var(--amber); }
+  .b-REV { background: var(--bg-elev); color: var(--text-muted); border: 1px solid var(--border); }
+  .b-GATE { background: var(--amber-soft); color: var(--amber); }
+
+  /* Handbook */
+  .pattern-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); margin-bottom: 12px; overflow: hidden; }
+  .pattern-head {
+    padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    cursor: pointer; background: var(--bg-card);
+  }
+  .pattern-head:hover { background: var(--bg-hover); }
+  .pattern-head h3 { margin: 0; font-size: 0.98rem; }
+  .pattern-body { padding: 0 16px 16px; border-top: 1px solid var(--border); display: none; }
+  .pattern-card.open .pattern-body { display: block; }
+  .pattern-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  @media (max-width: 780px) { .pattern-grid { grid-template-columns: 1fr; } }
+  .info-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.84rem; }
+  .info-box h4 { margin: 0 0 6px; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px; overflow-x: auto; font-size: 0.8rem; line-height: 1.45; position: relative;
+    margin: 10px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  .copy-btn {
+    position: absolute; top: 8px; right: 8px; font-size: 0.72rem; padding: 3px 8px;
+    background: var(--bg-elev); color: var(--text-muted); border: 1px solid var(--border); border-radius: 5px; cursor: pointer;
+  }
+  .copy-btn:hover { color: var(--text); border-color: var(--accent); }
+
+  .ladder-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .ladder-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 10px; border-radius: 7px; background: var(--bg-elev); border: 1px solid var(--border);
+    font-size: 0.8rem; cursor: pointer;
+  }
+  .ladder-chip.checked { background: var(--green-soft); border-color: var(--green); }
+  .ladder-chip input { accent-color: var(--green); margin: 0; }
+  .tier-tag { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+
+  /* Tables & Forms */
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 10px 0; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--bg-elev); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+  input.inline-input, textarea.inline-input, select.inline-input {
+    width: 100%; background: var(--bg-elev); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 8px; font-size: 0.83rem; font-family: inherit;
+  }
+  input.inline-input:focus, textarea.inline-input:focus { outline: none; border-color: var(--accent); }
+
+  .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+  .stat-card .label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat-card .val { font-size: 1.45rem; font-weight: 800; margin-top: 4px; }
+
+  .score-btns { display: inline-flex; gap: 4px; }
+  .score-btn {
+    width: 28px; height: 26px; border-radius: 5px; border: 1px solid var(--border);
+    background: var(--bg-elev); color: var(--text-muted); font-weight: 700; cursor: pointer; font-size: 0.78rem;
+  }
+  .score-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; background: var(--bg-elev); color: var(--text);
+    border: 1px solid var(--green); padding: 9px 14px; border-radius: 8px; font-size: 0.82rem;
+    box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 99;
+  }
+  .toast.show { opacity: 1; }
+  .muted { color: var(--text-muted); font-size: 0.84rem; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div>
+      <h1>Staff-Level Interview + AI Skillset Tracker</h1>
+      <div class="sub">13-Week Hybrid DSA · HLD · LLD · Applied GenAI &amp; AI System Design (Saved in localStorage)</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div class="progress-pill" title="Overall daily checklist progress">
+      <span id="overallPct">0%</span>
+      <div class="progress-bar-mini"><div id="overallBar" style="width:0%"></div></div>
+      <span id="overallCount" class="muted">0/0</span>
+    </div>
+    <button class="btn" id="themeToggle" title="Toggle Dark/Light theme">Theme</button>
+    <button class="btn" id="exportBtn" title="Export progress to JSON">Export JSON</button>
+    <button class="btn" id="importBtn" title="Import progress from JSON">Import JSON</button>
+    <input type="file" id="importFile" accept="application/json" style="display:none" />
+    <button class="btn danger" id="resetBtn" title="Clear all saved progress">Reset</button>
+  </div>
+</header>
+
+<nav class="tabs" id="mainTabs">
+  <button class="tab active" data-view="tracker">Daily Tracker</button>
+  <button class="tab" data-view="handbook">DSA Pattern Handbook (14)</button>
+  <button class="tab" data-view="overview">Overview &amp; Dashboard</button>
+  <button class="tab" data-view="mistakes">Mistake Log</button>
+  <button class="tab" data-view="rubrics">Mock Rubrics</button>
+  <button class="tab" data-view="resources">Resources &amp; Capstone</button>
+</nav>
+
+<main class="app">
+
+  <!-- VIEW 1: DAILY TRACKER -->
+  <section id="view-tracker" class="view active">
+    <div class="tracker-layout">
+      <aside class="sidebar">
+        <h3>Jump to Week</h3>
+        <div id="weekNav"></div>
+      </aside>
+      <div>
+        <div class="toolbar">
+          <input type="search" id="taskSearch" class="search-input" placeholder="Search tasks, problems, HLD/AI topics..." />
+          <div class="pill-group" id="trackFilters">
+            <button class="pill active" data-track="ALL">All</button>
+            <button class="pill" data-track="DSA">DSA</button>
+            <button class="pill" data-track="HLD">HLD</button>
+            <button class="pill" data-track="AI">AI</button>
+            <button class="pill" data-track="LLD">LLD</button>
+            <button class="pill" data-track="MOCK">Mock</button>
+            <button class="pill" data-track="BEH">Behavioral</button>
+            <button class="pill" data-track="GATE">Gates</button>
+          </div>
+          <div class="pill-group" id="statusFilters">
+            <button class="pill active" data-status="ALL">All</button>
+            <button class="pill" data-status="TODO">Todo</button>
+            <button class="pill" data-status="DONE">Done</button>
+          </div>
+        </div>
+        <div id="trackerContent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: DSA PATTERN HANDBOOK -->
+  <section id="view-handbook" class="view">
+    <div class="card">
+      <h2 style="margin-top:0">Hybrid DSA Meta-Skills</h2>
+      <div class="pattern-grid">
+        <div class="info-box">
+          <h4>Constraints -> Target Complexity</h4>
+          <table>
+            <thead><tr><th>Input <code>n</code></th><th>Target</th><th>Likely Families</th></tr></thead>
+            <tbody>
+              <tr><td><code>n &lt;= 12</code></td><td>O(n!) / O(2^n)</td><td>Backtracking, bitmask</td></tr>
+              <tr><td><code>n &lt;= 25</code></td><td>O(2^n)</td><td>Subsets, backtracking</td></tr>
+              <tr><td><code>n &lt;= 500</code></td><td>O(n^3)</td><td>Interval DP, Floyd</td></tr>
+              <tr><td><code>n &lt;= 5,000</code></td><td>O(n^2)</td><td>2-D DP, pairs</td></tr>
+              <tr><td><code>n &lt;= 10^5</code></td><td>O(n log n) / O(n)</td><td>Sort, BS, Heap, 2-Ptr, Window, Hash, Stack, UF</td></tr>
+              <tr><td><code>n &gt;= 10^7</code></td><td>O(log n) / O(1)</td><td>Binary Search (on answer), Math, Bits</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="info-box">
+          <h4>5-Step Interview Loop &amp; DP 4-Step Ladder</h4>
+          <p style="margin:0 0 8px"><strong>Interview Loop:</strong> (1) Clarify &amp; edge cases 3m -> (2) Brute force &amp; <strong>BUD</strong> (Bottlenecks, Unnecessary work, Duplicated work) 3m -> (3) Name Pattern + Invariant 4m -> (4) Clean Python 15m -> (5) Dry-run &amp; Big-O 5m.</p>
+          <p style="margin:0 0 8px"><strong>Recursion Mental Model:</strong> Base case + trust the leap of faith on smaller subproblem + combine. Remember call-stack space O(depth).</p>
+          <p style="margin:0"><strong>DP 4-Step Ladder:</strong> (1) Plain-English <code>dp(state)</code> -> (2) Brute recursion -> (3) <code>@lru_cache(None)</code> memo -> (4) Bottom-up tabulation + space opt.</p>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+      <div class="muted" id="ladderStats">Problem ladder progress: 0 / 0</div>
+      <div>
+        <button class="btn" id="expandAllPatterns">Expand All</button>
+        <button class="btn" id="collapseAllPatterns">Collapse All</button>
+      </div>
+    </div>
+    <div id="handbookContent"></div>
+  </section>
+
+  <!-- VIEW 3: OVERVIEW & DASHBOARD -->
+  <section id="view-overview" class="view">
+    <div class="stat-grid" id="statGrid"></div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Your Plan Setup (auto-saved)</h2>
+      <div class="meta-grid">
+        <div><label class="muted">Start Date</label><input class="inline-input" data-meta="startDate" placeholder="e.g. 2026-12-21" /></div>
+        <div><label class="muted">Target Interview Window</label><input class="inline-input" data-meta="targetWindow" placeholder="e.g. March 2027" /></div>
+        <div><label class="muted">Target Companies (3-5)</label><input class="inline-input" data-meta="companies" placeholder="e.g. Google, Anthropic, Stripe..." /></div>
+        <div><label class="muted">LLM Provider / API</label><input class="inline-input" data-meta="llmProvider" placeholder="e.g. OpenAI / Anthropic / Gemini" /></div>
+        <div><label class="muted">Local GPU?</label><input class="inline-input" data-meta="gpu" placeholder="e.g. M3 Max / None (cloud)" /></div>
+        <div><label class="muted">Capstone Domain</label><input class="inline-input" data-meta="capstoneDomain" placeholder="Default: Multi-tenant enterprise knowledge assistant" /></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Weekly Time Budget (23.5 h / week · ~305 h total)</h2>
+      <table>
+        <thead><tr><th>Track</th><th>Hours/wk</th><th>Schedule</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge b-DSA">DSA</span> Hybrid Pattern Mastery</td><td><strong>9.0 h</strong></td><td>5 x 75m weekdays (10m recall + 65m module) + 120m Sat blind interleaved set + 45m Sun retrieval/build</td></tr>
+          <tr><td><span class="badge b-HLD">HLD</span> System &amp; AI Design</td><td><strong>4.0 h</strong></td><td>Mon &amp; Fri 60m + Sat 120m deep-dive case</td></tr>
+          <tr><td><span class="badge b-AI">AI</span> Applied GenAI Build</td><td><strong>5.5 h</strong></td><td>Tue &amp; Thu 60m + Sat 120m + Sun 90m</td></tr>
+          <tr><td><span class="badge b-LLD">LLD</span> OOP, Patterns &amp; Concurrency</td><td><strong>1.5 h</strong></td><td>Wed 60m + Sun 30m implementation</td></tr>
+          <tr><td><span class="badge b-MOCK">MOCK</span> Timed Simulations</td><td><strong>1.5 h</strong></td><td>Sunday 90m (from Week 4)</td></tr>
+          <tr><td><span class="badge b-BEH">BEH</span> Staff Narrative &amp; Career</td><td><strong>0.5 h</strong></td><td>Sunday 30m</td></tr>
+          <tr><td><span class="badge b-REV">REV</span> Close-out &amp; Weekly Review</td><td><strong>1.5 h</strong></td><td>15m x 5 weekdays + 15m Sunday review</td></tr>
+        </tbody>
+      </table>
+      <p class="muted"><strong>Operating Rules:</strong> Attempt solo 25m -> small hint -> 10m -> solution -> close tab &amp; re-code blank. Re-solve at +1, +3, +7, +21 days. Never double up a missed day (drop extra reading -> 2nd DSA problem -> AI polish). Think aloud always.</p>
+      <p class="muted"><strong>Tuning Knobs at Gates:</strong> DSA missed -> shift 1.5h/wk from AI project to DSA. HLD mocks low -> swap Thu AI build to HLD for 2 weeks. Behind (&lt;80% hours) -> trim LLD to top 5 classics &amp; keep AI projects at MVP.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Weekly Progress Dashboard</h2>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr><th>Week</th><th>Tasks Done</th><th>Hours Logged</th><th>DSA Solved</th><th>HLD 1-Pagers</th><th>Mocks</th><th>Notes / Gate Verdict</th></tr>
+          </thead>
+          <tbody id="dashboardRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: MISTAKE LOG -->
+  <section id="view-mistakes" class="view">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+        <div>
+          <h2 style="margin:0">Spaced-Retrieval Mistake Log</h2>
+          <div class="muted">Log every DSA miss, HLD gap, or LLD bug. Tick +1 / +3 / +7 / +21 day re-solves.</div>
+        </div>
+        <button class="btn primary" id="addMistakeBtn">+ Add Entry</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:95px">Date</th>
+              <th style="width:160px">Problem / Topic</th>
+              <th>What Went Wrong &amp; Root Cause</th>
+              <th>Fix / Invariant</th>
+              <th style="width:140px">Re-solves</th>
+              <th style="width:55px"></th>
+            </tr>
+          </thead>
+          <tbody id="mistakeRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: MOCK RUBRICS -->
+  <section id="view-rubrics" class="view">
+    <div class="card">
+      <h2 style="margin-top:0">Mock Interview Rubric Scorer (1–4)</h2>
+      <p class="muted">Score each round right after recording yourself. 1 = Missing, 2 = Needs Hints, 3 = Solid Hire, 4 = Strong Staff Signal.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <select id="rubricType" class="inline-input" style="max-width:220px">
+          <option value="DSA">DSA Round</option>
+          <option value="HLD">HLD / System Design</option>
+          <option value="LLD">LLD / Machine Coding</option>
+          <option value="AI">AI System Design</option>
+          <option value="BEH">Behavioral / Staff</option>
+        </select>
+        <input id="rubricTopic" class="inline-input" style="max-width:340px" placeholder="Prompt / Problem name (e.g. RAG Platform)" />
+        <button class="btn primary" id="saveMockBtn">Save Mock Score</button>
+      </div>
+      <div id="rubricCriteria"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Saved Mock History</h3>
+      <div id="mockHistory" class="muted">No mocks logged yet.</div>
+    </div>
+  </section>
+
+  <!-- VIEW 6: RESOURCES & CAPSTONE -->
+  <section id="view-resources" class="view">
+    <div class="card">
+      <h2 style="margin-top:0">Capstone Specification (Weeks 9–11)</h2>
+      <p><strong>Default: Multi-Tenant Enterprise Knowledge Assistant</strong> (swap domain freely)</p>
+      <ul>
+        <li><strong>Ingestion:</strong> Async worker + queue, chunking, embeddings, vector DB with tenant + ACL metadata.</li>
+        <li><strong>Query path:</strong> Auth -> ACL-aware hybrid retrieval (BM25 + vector RRF) + cross-encoder rerank -> streaming SSE answers with citations.</li>
+        <li><strong>Agent &amp; Safety:</strong> 2+ tools, input/output guardrails, tool allow-list, token/step/time budgets, per-tenant token quotas, provider fallback.</li>
+        <li><strong>Observability &amp; Evals:</strong> Span tracing + latency/token/cost dashboard + 50+ case eval suite gated in CI.</li>
+        <li><strong>Staff Artifacts:</strong> Load-test report (Locust/k6), cost per 1k requests model, design doc with 3+ ADRs, deployed demo + 3-min video.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">Curated Resources (Swap Freely)</h2>
+      <ul>
+        <li><strong>DSA:</strong> NeetCode 150 roadmap, LeetCode, Python docs (<code>collections</code>, <code>heapq</code>, <code>bisect</code>, <code>functools</code>).</li>
+        <li><strong>HLD:</strong> <em>Designing Data-Intensive Applications</em> (Kleppmann — replication, partitioning, transactions, consistency); <em>System Design Interview</em> Vols 1–2 (Alex Xu); Dynamo, Kafka, Raft, Spanner papers.</li>
+        <li><strong>LLD:</strong> refactoring.guru; <em>Architecture Patterns with Python</em> (cosmicpython.com).</li>
+        <li><strong>AI:</strong> <em>AI Engineering</em> &amp; <em>Designing ML Systems</em> (Chip Huyen); Karpathy "Intro to LLMs"; Anthropic "Building Effective Agents"; Model Context Protocol (MCP) docs; RAG paper (Lewis et al.); vLLM / PagedAttention paper; OWASP Top 10 for LLM Applications.</li>
+        <li><strong>Staff Narrative:</strong> <em>The Staff Engineer's Path</em> (Tanya Reilly); staffeng.com (Will Larson).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">Risk Register</h2>
+      <table>
+        <thead><tr><th>Risk</th><th>Likelihood</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr><td>Staff target with beginner DSA</td><td>High</td><td>Hybrid protocol: 115 curated problems x 2.5 solves, 14 pattern cards, blind Saturday sets, 9h/wk</td></tr>
+          <tr><td>Breadth overload</td><td>High</td><td>Strict time-boxes; one deliverable per track per week</td></tr>
+          <tr><td>Burnout</td><td>Medium</td><td>Sunday buffer, missed-day rule, no double-up</td></tr>
+          <tr><td>Pattern memorization without depth</td><td>Medium</td><td>Build structures from scratch, state invariants, blind interleaved sets</td></tr>
+          <tr><td>Weak Staff signal</td><td>Medium</td><td>Weekly story work, Week 12 hard follow-up behavioral mock, ADR &amp; cost-model artifacts</td></tr>
+          <tr><td>Company loops differ</td><td>Medium</td><td>Week 9 company research -> adjust Week 12 mock mix</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast">Saved</div>
+
+<script>
+(() => {
+  const STORAGE_KEY = "staff_ai_prep_hybrid_v2";
+
+  // Helper to build task objects cleanly
+  const t = (track, text) => ({ track, text });
+
+  const WEEKS = [
+    {
+      id: "D0", label: "Day 0", phase: "Phase 0: Setup",
+      title: "Day 0: Setup and Baseline Diagnostic (2–3 h)",
+      meta: "Do this before Week 1 so you can measure progress at Gates 1, 2, and 3.",
+      days: [
+        { name: "Setup", tasks: [
+          t("REV", "Fill in start date, target interview window, and 3–5 target companies in Overview tab."),
+          t("AI", "Create GitHub repo `ai-portfolio` and private `prep-notes` folder (design 1-pagers)."),
+          t("DSA", "Set up LeetCode, LLM provider API key, Python 3.11+ environment, and bookmark DSA Pattern Handbook tab.")
+        ]},
+        { name: "Baseline Diagnostic", tasks: [
+          t("DSA", "Baseline DSA: 1 Easy + 1 Medium timed (45m total). Record time and hints needed."),
+          t("HLD", "Baseline HLD: Design 'URL shortener' on paper in 30m. Note what you did not know."),
+          t("LLD", "Baseline LLD: Design a parking lot class model in 20m. Note gaps."),
+          t("AI", "Baseline AI: Write 5-min explanations of 'What is RAG?' and 'What is a token?'"),
+          t("REV", "Add your first missed problem to the Mistake Log tab to verify +1/+3/+7/+21 workflow.")
+        ]}
+      ]
+    },
+    {
+      id: "W1", label: "Week 1", phase: "Phase 1: Foundations",
+      title: "Week 1: Meta-Skills, Recursion, Family 1 (Hashing) | HLD Basics | LLM API",
+      meta: "DSA: ~8 problems (deep) · Deliverables: CLI streaming chat · URL shortener 1-pager · Project inventory",
+      days: [
+        { name: "Monday", tasks: [
+          t("DSA", "75m: Meta-skills (constraints->complexity, BUD, Python stdlib Big-O). Worked: Two Sum -> Independent: Contains Duplicate, Valid Anagram"),
+          t("HLD", "60m: Interview framework + latency numbers + back-of-envelope math. 3 estimation drills (Twitter, YouTube, WhatsApp)"),
+          t("REV", "15m Close-out: log mistakes, write 3 takeaways, schedule +1/+3/+7/+21 re-solves")
+        ]},
+        { name: "Tuesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 1 (Canonical Key & Freq): Group Anagrams (worked -> re-code), Top K Frequent Elements"),
+          t("AI", "60m: Python-for-AI refresher (typing, dataclasses, pydantic, asyncio, httpx) 25m + Karpathy 'Intro to LLMs' 35m"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Wednesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 1 (Prefix Sum + Map): Subarray Sum Equals K (worked -> re-code), Longest Consecutive Sequence"),
+          t("LLD", "60m: OOP in Python (ABC/Protocol, dataclasses), composition vs inheritance, SOLID. Refactor a messy 100-line script"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Thursday", tasks: [
+          t("DSA", "75m: 10m recall + Recursion Foundation: trace call-stack frames; implement factorial, Pow(x,n), reverse string, Product of Array Except Self"),
+          t("AI", "60m: LLM API call: chat, system prompt, streaming, pydantic structured output, retries, token counting. Start CLI chat"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Friday", tasks: [
+          t("DSA", "75m: 10m recall + Family 1 Disguised: Valid Sudoku, Encode and Decode Strings (or Isomorphic Strings)"),
+          t("HLD", "60m: DNS, TCP/HTTP, L4 vs L7 load balancers, reverse proxy, CDN + 25m first-draft URL shortener"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Saturday (6h)", tasks: [
+          t("DSA", "120m: Blind Set #1 (3 unseen Easy/Med hashing/array problems, 25m each, name pattern first) + 45m post-mortem"),
+          t("HLD", "120m: URL shortener deep dive (base62/Snowflake IDs, DB, cache, redirect latency, analytics). Write 1-pager"),
+          t("AI", "120m: Finish CLI chat (streaming, memory, token/cost log, unit tests with mocked API)")
+        ]},
+        { name: "Sunday (5h)", tasks: [
+          t("DSA", "45m: Build from scratch: Simple HashMap with chaining in Python + re-solve 1 missed problem"),
+          t("AI", "90m: Add structured extraction (messy text -> pydantic model); test on 10 samples"),
+          t("REV", "90m: Catch-up / buffer"),
+          t("LLD", "30m: Finish refactor + draw class diagram"),
+          t("BEH", "30m: Inventory 10–12 biggest projects (problem, scale, role, decisions, metric)"),
+          t("REV", "15m: Weekly review & log hours in Overview Dashboard")
+        ]}
+      ]
+    },
+    {
+      id: "W2", label: "Week 2", phase: "Phase 1: Foundations",
+      title: "Week 2: Family 2 (Two Pointers & Sliding Window) + Family 3 (Stack) | Storage | Embeddings",
+      meta: "DSA: ~10 problems · Deliverables: Semantic search CLI (500+ docs) · Distributed KV store 1-pager · 2 stories",
+      days: [
+        { name: "Monday", tasks: [
+          t("DSA", "75m: 10m recall + Family 2 (Opposite Two Pointers): Valid Palindrome, Two Sum II, 3Sum (worked -> re-code)"),
+          t("HLD", "60m: SQL vs NoSQL, ACID, isolation levels, B-tree vs LSM indexing"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Tuesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 2 (Two Pointers variation): Container With Most Water, Trapping Rain Water (study invariant)"),
+          t("AI", "60m: Prompt engineering (roles, few-shot, CoT, structured outputs, injection basics). Compare 3 variants on 15 cases"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Wednesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 2 (Sliding Window): Best Time to Buy & Sell Stock, Longest Substring Without Repeating Characters"),
+          t("LLD", "60m: Factory, Builder, Adapter, Decorator, Facade (and Singleton pitfalls). Design notification system"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Thursday", tasks: [
+          t("DSA", "75m: 10m recall + Family 2 (Sliding Window freq): Longest Repeating Character Replacement, Permutation in String"),
+          t("AI", "60m: Embeddings, cosine similarity, flat vs ANN (HNSW/IVF). Embed 500+ docs into FAISS or pgvector"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Friday", tasks: [
+          t("DSA", "75m: 10m recall + Family 3 (Stack & Monotonic Stack): Valid Parentheses, Min Stack, Daily Temperatures (worked -> re-code)"),
+          t("HLD", "60m: Replication (leader-follower/multi-leader/leaderless), sharding, consistent hashing, CAP/PACELC"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Saturday (6h)", tasks: [
+          t("DSA", "120m: Blind Set #2 (3 mixed problems across Families 1–3, no tags: e.g. Fruit Into Baskets, Evaluate RPN, Car Fleet) + post-mortem"),
+          t("HLD", "120m: Distributed KV store (Dynamo-style: partitioning, quorum, hinted handoff, anti-entropy). 1-pager"),
+          t("AI", "120m: Semantic search CLI + 10 queries with expected docs, measure hit@k")
+        ]},
+        { name: "Sunday (5h)", tasks: [
+          t("DSA", "45m: Spaced retrieval (+3/+7) + write Sliding Window & Monotonic Stack templates from memory"),
+          t("AI", "90m: Metadata filtering + `/search` FastAPI endpoint"),
+          t("AI", "90m: Math for ML: vectors, dot/cosine, matrices, softmax, probability, gradient intuition (3Blue1Brown)"),
+          t("LLD", "30m: Implement notification system (Strategy/Factory/Decorator) with tests"),
+          t("BEH", "30m: STAR/SBI format; write 2 technical-leadership stories"),
+          t("REV", "15m: Weekly review")
+        ]}
+      ]
+    },
+    {
+      id: "W3", label: "Week 3", phase: "Phase 1: Foundations",
+      title: "Week 3: Family 4 (Binary Search — 3 days!) + Family 5 (Linked List) | Caching & Queues | RAG v1",
+      meta: "DSA: ~10 problems · Deliverables: RAG v1 + 30-question eval set · Rate limiter 1-pager · Parking lot",
+      days: [
+        { name: "Monday", tasks: [
+          t("DSA", "75m: 10m recall + Family 4 (Binary Search invariants): Binary Search, Search a 2D Matrix, Find First & Last Position"),
+          t("HLD", "60m: Caching (cache-aside/write-through/write-back, LRU/LFU, invalidation, stampede, hot keys, CDN)"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Tuesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 4 (Rotated arrays): Find Minimum in Rotated Sorted Array, Search in Rotated Sorted Array"),
+          t("AI", "60m: RAG pipeline (ingest -> chunk -> embed -> retrieve -> augment -> generate), chunking, citations; skim RAG paper"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Wednesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 4 (Binary Search on Answer): Koko Eating Bananas (worked -> re-code), Capacity To Ship Packages"),
+          t("LLD", "60m: Strategy, Observer, State, Command, Chain of Responsibility. Exercise: vending machine (State)"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Thursday", tasks: [
+          t("DSA", "75m: 10m recall + Family 5 (Linked List dummy & reverse): Reverse Linked List (iter+rec), Merge Two Sorted Lists, Remove Nth From End"),
+          t("AI", "60m: Build RAG v1 over a doc corpus: ingest, chunk, embed, retrieve, answer with citations"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Friday", tasks: [
+          t("DSA", "75m: 10m recall + Family 5 (Fast-slow & complex pointers): Linked List Cycle II, Reorder List, Copy List with Random Pointer"),
+          t("HLD", "60m: Messaging (queues vs logs, partitions, consumer groups, delivery semantics, idempotency, DLQ, outbox)"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Saturday (6h)", tasks: [
+          t("DSA", "120m: Blind Set #3 (3 mixed problems across Families 1–5, no tags) + post-mortem"),
+          t("HLD", "120m: Rate limiter (token/leaky bucket, sliding window, Redis) + notification service. 1-pagers"),
+          t("AI", "120m: Build 30-pair eval set (question, expected answer, source doc). Measure recall@k & grade answers")
+        ]},
+        { name: "Sunday (5h)", tasks: [
+          t("DSA", "45m: Build from scratch: Doubly Linked List in Python + spaced retrieval re-solves"),
+          t("AI", "90m: Improve grounding ('I don't know', citation format) and re-run eval"),
+          t("REV", "90m: Catch-up buffer"),
+          t("LLD", "30m: Parking lot in Python (Strategy + Factory) with tests"),
+          t("BEH", "30m: 2 conflict/disagreement stories"),
+          t("REV", "15m: Weekly review")
+        ]}
+      ]
+    },
+    {
+      id: "W4", label: "Week 4 (Gate 1)", phase: "Phase 1: Foundations",
+      title: "Week 4: Family 6 (Trees & Tries) | Distributed Fundamentals | Advanced RAG (Gate 1)",
+      meta: "DSA: ~10 problems (cumul. ~38–40) · Deliverables: RAG v2 + ablation table · News feed 1-pager · DSA mock #1",
+      days: [
+        { name: "Monday", tasks: [
+          t("DSA", "75m: 10m recall + Family 6 (DFS top-down vs bottom-up): Max Depth, Invert Binary Tree, Diameter of Binary Tree (worked -> re-code)"),
+          t("HLD", "60m: Consistency models (strong, eventual, causal), Raft overview, leader election, quorum, split-brain"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Tuesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 6 (BFS levels & views): Level Order Traversal, Binary Tree Right Side View, Balanced Binary Tree"),
+          t("AI", "60m: Advanced RAG: hybrid search (BM25 + vector RRF), cross-encoder reranking, query rewriting/HyDE, parent-child chunks"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Wednesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 6 (BST & LCA): Validate BST, Kth Smallest in BST, Lowest Common Ancestor of a Binary Tree"),
+          t("LLD", "60m: LRU cache class design with pluggable eviction; elevator system (State + scheduling strategy)"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Thursday", tasks: [
+          t("DSA", "75m: 10m recall + Family 6 (Construction & Serialization): Construct from Preorder/Inorder, Serialize & Deserialize Binary Tree"),
+          t("AI", "60m: Add hybrid search + reranker to RAG as switchable flags for ablation"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Friday", tasks: [
+          t("DSA", "75m: 10m recall + Family 6 (Tries — build from scratch): Implement Trie, Design Add and Search Words"),
+          t("HLD", "60m: Reliability patterns: timeouts, retries + backoff/jitter, circuit breaker, bulkhead, idempotency keys, Snowflake IDs"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Saturday (6h)", tasks: [
+          t("DSA", "120m: Blind Set #4 (3 mixed problems across Families 1–6, no tags) + post-mortem"),
+          t("HLD", "120m: News feed (fan-out on write vs read, celebrity problem, ranking, caching). 1-pager"),
+          t("AI", "120m: Ablation table (naive vs hybrid vs rerank: recall@k, accuracy, latency, cost) + README diagram")
+        ]},
+        { name: "Sunday (5h)", tasks: [
+          t("DSA", "45m: Spaced retrieval (+7/+21) + write Binary Search & Tree DFS/BFS templates from memory"),
+          t("AI", "90m: Polish RAG v2, publish to GitHub"),
+          t("MOCK", "90m: DSA Mock #1 (2 unseen Mediums in 45m, think aloud, record) + score in Mock Rubrics tab"),
+          t("LLD", "30m: Code elevator system"),
+          t("BEH", "30m: Failure / mistake story"),
+          t("REV", "15m: Weekly review")
+        ]},
+        { name: "GATE 1 CHECK", isGate: true, tasks: [
+          t("GATE", "~38–40 DSA problems mastered (Families 1–6); templates from memory <5m; unseen Mediums <=35m at >=60%"),
+          t("GATE", "Can deliver URL shortener or rate limiter HLD in 35–40m"),
+          t("GATE", "3+ LLD design patterns coded with trade-offs explained"),
+          t("GATE", "RAG v2 published with ablation table; 4 behavioral stories drafted; compared vs Day 0")
+        ]}
+      ]
+    },
+    {
+      id: "W5", label: "Week 5", phase: "Phase 2: Core Build",
+      title: "Week 5: Family 7 (Heaps) + Family 8 (Intervals) + Family 14 Pt 1 | Classic HLD 1 | Agent v1",
+      meta: "DSA: ~10 problems · Deliverables: Agent v1 + MCP server · Web crawler 1-pager · HLD mock #1",
+      days: [
+        { name: "Monday", tasks: [
+          t("DSA", "75m: 10m recall + Family 7 (Top-K & Scheduling): Kth Largest in Array (heap+quickselect), K Closest Points, Task Scheduler"),
+          t("HLD", "60m: Chat system (WhatsApp): WebSockets, presence, ordering, delivery receipts, storage, group fan-out"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Tuesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 7 (Two Heaps & K-Way Merge): Find Median from Data Stream (worked -> re-code), Merge k Sorted Lists"),
+          t("AI", "60m: Tool use / function calling: schema design, tool descriptions, parallel calls, error handling, ReAct loop"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Wednesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 8 (Intervals): Merge Intervals, Insert Interval, Non-overlapping Intervals"),
+          t("LLD", "60m: Library management + BookMyShow (seat locking, concurrency, state transitions)"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Thursday", tasks: [
+          t("DSA", "75m: 10m recall + Family 8 (Sweep Line): Meeting Rooms II (or Car Pooling), Min Arrows to Burst Balloons"),
+          t("AI", "60m: Agent v1: 3 tools, loop with max steps, tool-error recovery, step logging (no framework)"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Friday", tasks: [
+          t("DSA", "75m: 10m recall + Family 14 Pt 1 (Design DS): LRU Cache (DLL + HashMap), Time Based Key-Value Store"),
+          t("HLD", "60m: Typeahead/autocomplete (trie, top-k, caching, offline pipeline)"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Saturday (6h)", tasks: [
+          t("DSA", "120m: Blind Set #5 (3 mixed problems across Families 1–8, no tags) + post-mortem"),
+          t("HLD", "120m: Web crawler + inverted-index search (URL frontier, politeness, Bloom filter dedupe, ranking). 1-pager"),
+          t("AI", "120m: MCP spec basics; build MCP server exposing agent tools; connect to a client")
+        ]},
+        { name: "Sunday (5h)", tasks: [
+          t("DSA", "45m: Build from scratch: Min-Heap (push, pop, heapify) in Python + 1 spaced re-solve"),
+          t("AI", "90m: Agent v1 README + 10-task pass/fail test set"),
+          t("MOCK", "90m: HLD Mock #1 (chat system or rate limiter, 45m, no notes) + rubric self-score"),
+          t("LLD", "30m: Splitwise (split strategies, balance simplification)"),
+          t("BEH", "30m: Mentoring / growing others story"),
+          t("REV", "15m: Weekly review")
+        ]}
+      ]
+    },
+    {
+      id: "W6", label: "Week 6", phase: "Phase 2: Core Build",
+      title: "Week 6: Family 10 (Backtracking) + Family 9 Pt 1 (Graphs: Grid & BFS/DFS) | Classic HLD 2 | Agent v2",
+      meta: "DSA: ~10 problems · Deliverables: Agent v2 (workflows + memory + approval) · Proximity 1-pager · LLD mock #1",
+      days: [
+        { name: "Monday", tasks: [
+          t("DSA", "75m: 10m recall + Family 10 (Subsets & Combinations): Subsets, Subsets II (dedupe invariant), Combination Sum"),
+          t("HLD", "60m: Media streaming (YouTube/Netflix): upload pipeline, transcoding, CDN, adaptive bitrate, metadata"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Tuesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 10 (Permutations & Constraint Search): Permutations, Letter Combinations, Word Search"),
+          t("AI", "60m: Agent patterns (Anthropic 'Building effective agents'): chaining, routing, parallel, orchestrator-workers, eval-optimizer"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Wednesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 9 Pt 1 (Graph basics & Grid DFS): Number of Islands, Max Area of Island, Clone Graph"),
+          t("LLD", "60m: Python concurrency (threads vs asyncio vs multiprocessing, GIL, locks, queues). Build thread-safe LRU"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Thursday", tasks: [
+          t("DSA", "75m: 10m recall + Family 9 Pt 1 (Multi-source BFS): Rotting Oranges (worked -> re-code), 01 Matrix"),
+          t("AI", "60m: Agent v2: refactor into workflow (routing + orchestrator-worker), conversation state, human approval for risky tool"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Friday", tasks: [
+          t("DSA", "75m: 10m recall + Family 9 Pt 1 (Boundary & Shortest-path BFS): Pacific Atlantic Water Flow, Word Ladder"),
+          t("HLD", "60m: File storage & sync (Dropbox): chunking, dedupe, delta sync, metadata service, conflict resolution"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Saturday (6h)", tasks: [
+          t("DSA", "120m: Blind Set #6 (3 mixed problems across Families 1–10, no tags) + post-mortem"),
+          t("HLD", "120m: Proximity service / ride hailing (geohash vs quadtree vs S2, matching, location throughput). 1-pager"),
+          t("AI", "120m: Long-term memory (vector/KV store) + long-context summarization")
+        ]},
+        { name: "Sunday (5h)", tasks: [
+          t("DSA", "45m: Spaced retrieval (+3/+7/+21) + write Backtracking & BFS/DFS templates from memory"),
+          t("AI", "90m: Expand agent test set to 25 tasks; categorize failure modes"),
+          t("MOCK", "90m: LLD Mock #1 (parking lot or Splitwise cold, 45m in Python) + rubric self-score"),
+          t("LLD", "30m: Thread-safe delayed job scheduler"),
+          t("BEH", "30m: Ambiguity / driving strategy story"),
+          t("REV", "15m: Weekly review")
+        ]}
+      ]
+    },
+    {
+      id: "W7", label: "Week 7", phase: "Phase 2: Core Build",
+      title: "Week 7: Family 9 Pt 2 (Graphs: Topo Sort, Union-Find, Dijkstra, MST) | Classic HLD 3 | Evals",
+      meta: "DSA: ~10 problems · Deliverables: CI eval harness · Tracing dashboard · Payment 1-pager · DSA mock #2",
+      days: [
+        { name: "Monday", tasks: [
+          t("DSA", "75m: 10m recall + Family 9 Pt 2 (Topo Sort): Course Schedule, Course Schedule II (Kahn's BFS + 3-color DFS)"),
+          t("HLD", "60m: Payments / ticket booking: sagas vs 2PC, idempotency, double-spend, pessimistic vs optimistic locking, reconciliation"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Tuesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 9 Pt 2 (Union-Find): Number of Connected Components, Redundant Connection, Accounts Merge"),
+          t("AI", "60m: Evals deep dive: golden sets, rubric LLM-as-judge & biases, pairwise comparison, regression gating, trajectory vs outcome"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Wednesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 9 Pt 2 (Bipartite & Tree check): Is Graph Bipartite, Graph Valid Tree"),
+          t("LLD", "60m: Hexagonal/clean architecture, DDD basics, REST API design (pagination, idempotency, versioning, errors)"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Thursday", tasks: [
+          t("DSA", "75m: 10m recall + Family 9 Pt 2 (Dijkstra): Network Delay Time (worked -> re-code), Cheapest Flights Within K Stops"),
+          t("AI", "60m: Eval harness for agent v2: dataset runner, programmatic + LLM-judge graders, cost/latency report, CI gate"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Friday", tasks: [
+          t("DSA", "75m: 10m recall + Family 9 Pt 2 (MST & Weighted Grid): Min Cost to Connect All Points, Swim in Rising Water"),
+          t("HLD", "60m: Distributed job scheduler / workflow engine (Temporal-style): durable execution, retries, leader/worker, time wheel"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Saturday (6h)", tasks: [
+          t("DSA", "120m: Blind Set #7 (3 mixed problems incl. 2 graphs, no tags) + post-mortem"),
+          t("HLD", "120m: Observability pipeline (agents -> Kafka -> TSDB, alerting, cardinality, sampling) + SLI/SLO/error budgets. 1-pager"),
+          t("AI", "120m: Add tracing (spans per LLM & tool call) + latency/tokens/cost/error dashboard")
+        ]},
+        { name: "Sunday (5h)", tasks: [
+          t("DSA", "45m: Build from scratch: Union-Find (path compression + rank) + Dijkstra template from memory"),
+          t("AI", "90m: Failure analysis: fix top 3 eval failures, measure delta"),
+          t("MOCK", "90m: DSA Mock #2 (2 unseen Mediums in 45m, 1 graph/heap, think aloud) + rubric self-score"),
+          t("LLD", "30m: Payment service skeleton in FastAPI with domain model & tests"),
+          t("BEH", "30m: Cross-team project / prioritization story"),
+          t("REV", "15m: Weekly review")
+        ]}
+      ]
+    },
+    {
+      id: "W8", label: "Week 8 (Gate 2)", phase: "Phase 2: Core Build",
+      title: "Week 8: Family 11 Pt 1 (DP Foundations & Knapsack) | Staff Platform HLD | Guardrails (Gate 2)",
+      meta: "DSA: ~9 problems (cumul. ~78–80) · Deliverables: Project 2 shipped · 1 ADR · Staff resume · HLD mock #2",
+      days: [
+        { name: "Monday", tasks: [
+          t("DSA", "75m: 10m recall + DP 4-Step Mental Model: Climbing Stairs, Min Cost Climbing Stairs, House Robber (all 4 stages!)"),
+          t("HLD", "60m: Platform & multi-tenancy: tenant isolation (pool/silo/bridge), noisy neighbor, quotas, API gateway, OAuth2/OIDC, RBAC/ABAC"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Tuesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 11 (1-D DP variations): House Robber II, Decode Ways"),
+          t("AI", "60m: LLM safety: direct/indirect prompt injection, tool least-privilege, sandboxing, PII redaction, OWASP LLM Top 10"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Wednesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 11 (Unbounded Knapsack): Coin Change (worked -> re-code), Coin Change II (comb vs perm order!)"),
+          t("LLD", "60m: State-machine designs: food delivery order lifecycle, stock exchange order book; DI & mocking"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Thursday", tasks: [
+          t("DSA", "75m: 10m recall + Family 11 (0/1 Knapsack): Partition Equal Subset Sum (worked -> re-code), Target Sum"),
+          t("AI", "60m: Harden agent: input/output guards, tool allow-lists, token/step/time budgets, retries/fallback, caching, chaos tests"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Friday", tasks: [
+          t("DSA", "75m: 10m recall + Family 11 (Subarray DP): Maximum Product Subarray, Maximum Subarray (Kadane)"),
+          t("HLD", "60m: Architecture decisions: monolith vs microservices, strangler-fig, build vs buy, canary/feature flags, cost. Write 1 ADR"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Saturday (6h)", tasks: [
+          t("DSA", "120m: Blind Set #8 (3 mixed problems across Families 1–11, no tags) + post-mortem"),
+          t("HLD", "120m: Multi-region design (active-active vs active-passive, replication, failover, RTO/RPO, GLB). 1-pager"),
+          t("AI", "120m: Finish Project 2 (README, architecture diagram, eval results, lessons learned)")
+        ]},
+        { name: "Sunday (5h)", tasks: [
+          t("DSA", "45m: Spaced retrieval (+7/+21) + re-derive 0/1 vs Unbounded Knapsack from scratch"),
+          t("AI", "90m: Record 5-min demo; clean repo"),
+          t("MOCK", "90m: HLD Mock #2 (new problem, 45m) + rubric self-score"),
+          t("LLD", "30m: Code stock order book"),
+          t("BEH", "30m: Rewrite resume for Staff scope (impact, scope, metrics, leadership)"),
+          t("REV", "15m: Weekly review")
+        ]},
+        { name: "GATE 2 CHECK", isGate: true, tasks: [
+          t("GATE", "~78–80 DSA problems mastered; unseen Mediums <=30m at >=65%; Graphs & 1-D/Knapsack DP solid"),
+          t("GATE", "6+ classic HLD 1-pagers deliverable in 40m; 5+ LLD problems coded in Python"),
+          t("GATE", "Project 2 published (agent + evals + guardrails + tracing); 8 behavioral stories + Staff resume done"),
+          t("GATE", "Compared vs Gate 1; applied tuning knobs if needed")
+        ]}
+      ]
+    },
+    {
+      id: "W9", label: "Week 9", phase: "Phase 3: Advanced + AI Design",
+      title: "Week 9: Family 11 Pt 2 (2-D, String, LIS & State-Machine DP) | RAG Platform & Serving | Capstone Design",
+      meta: "DSA: ~9 problems · Deliverables: Capstone design doc v1 + 3 ADRs · Local-model benchmark · LLM gateway 1-pager · AI mock #1",
+      days: [
+        { name: "Monday", tasks: [
+          t("DSA", "75m: 10m recall + Family 11 (LIS): Longest Increasing Subsequence (O(n^2) + O(n log n) bisect), Number of LIS"),
+          t("HLD", "60m: AI HLD — RAG platform at scale: ingestion, embedding versioning, vector DB sharding (HNSW vs IVF-PQ), ACL retrieval, eval loop"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Tuesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 11 (2-D Grid DP): Unique Paths, Minimum Path Sum (or Longest Increasing Path in Matrix)"),
+          t("AI", "60m: Inference & serving: prefill vs decode, TTFT/TPOT, KV cache, continuous batching, PagedAttention (vLLM), quantization, GPU sizing"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Wednesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 11 (String DP): Longest Common Subsequence (worked -> re-code), Edit Distance"),
+          t("LLD", "60m: LLM client abstraction (provider interface, retries, timeouts, streaming, rate limits, cost) + prompt registry"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Thursday", tasks: [
+          t("DSA", "75m: 10m recall + Family 11 (Palindrome DP): Longest Palindromic Substring, Palindromic Substrings"),
+          t("AI", "60m: Run small open model locally (Ollama/llama.cpp/vLLM); benchmark TTFT & tokens/s across concurrency/quantizations"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Friday", tasks: [
+          t("DSA", "75m: 10m recall + Family 11 (State-Machine DP): Stock with Cooldown, Stock with Transaction Fee"),
+          t("HLD", "60m: 40m timed drill 'Enterprise Q&A over company docs' + 20m review. Start capstone design doc outline"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Saturday (6h)", tasks: [
+          t("DSA", "120m: Blind Set #9 (3 mixed problems incl. DP vs Greedy vs Graph recognition) + post-mortem"),
+          t("HLD", "120m: AI HLD — LLM Gateway (unified API, auth, per-tenant token quotas, routing/fallback, semantic cache, PII redaction, cost). 1-pager"),
+          t("AI", "120m: Capstone design doc v1 (requirements, NFRs, architecture, data model, API, eval plan, cost model) + 3 ADRs")
+        ]},
+        { name: "Sunday (5h)", tasks: [
+          t("DSA", "45m: Spaced retrieval + DP state-transition cheat sheet from memory"),
+          t("AI", "90m: Capstone repo skeleton + CI + docker-compose (API, DB/vector store, worker)"),
+          t("MOCK", "90m: AI Design Mock #1 (RAG platform, 45m) + rubric self-score"),
+          t("LLD", "30m: Agent tool registry (schema validation, permissions)"),
+          t("BEH", "30m: Research 3–5 target companies' loops & rubrics; map stories; start referral outreach list"),
+          t("REV", "15m: Weekly review")
+        ]}
+      ]
+    },
+    {
+      id: "W10", label: "Week 10", phase: "Phase 3: Advanced + AI Design",
+      title: "Week 10: Family 11 Pt 3 (Partition DP) + Family 12 (Greedy) + Family 13 (Bits) | Agent & Eval Platforms",
+      meta: "DSA: ~10 problems · Deliverables: Capstone core built + 50+ eval set in CI · Copilot 1-pager · DSA mock #3",
+      days: [
+        { name: "Monday", tasks: [
+          t("DSA", "75m: 10m recall + Family 11 Pt 3 (Partition DP): Word Break, Interleaving String"),
+          t("HLD", "60m: AI HLD — Agent platform: orchestration, durable execution (Temporal), memory store, tool sandbox, multi-tenant isolation, approvals"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Tuesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 12 (Greedy reachability/exchange): Jump Game, Jump Game II, Gas Station"),
+          t("AI", "60m: Capstone ingestion pipeline (async worker + queue), chunking, embeddings, vector store with tenant/ACL metadata"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Wednesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 12 (Greedy grouping): Hand of Straights, Partition Labels"),
+          t("LLD", "60m: Agent orchestrator LLD (planner/executor, state machine, memory) + eval framework LLD (datasets, graders, runners)"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Thursday", tasks: [
+          t("DSA", "75m: 10m recall + Family 13 (Bit Manipulation): Single Number, Number of 1 Bits, Counting Bits, Missing Number, Reverse Bits"),
+          t("AI", "60m: Capstone query path: auth -> hybrid retrieval + rerank -> streaming SSE -> citations (async FastAPI)"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Friday", tasks: [
+          t("DSA", "75m: 10m recall + Famous Pattern Capstones: Sliding Window Maximum (monotonic deque), Minimum Window Substring"),
+          t("HLD", "60m: AI HLD — Eval platform & LLMOps: offline/online evals, A/B tests, shadow traffic, feedback loops, prompt versioning, canary"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Saturday (6h)", tasks: [
+          t("DSA", "120m: Blind Set #10 (two timed double-Medium sets: 45m each, no tags) + 30m post-mortem"),
+          t("HLD", "120m: AI HLD — Coding assistant (Copilot-style): latency budget, context assembly, caching, privacy, telemetry. 1-pager"),
+          t("AI", "120m: Capstone tool layer (2+ tools) + guardrails + budgets + tracing")
+        ]},
+        { name: "Sunday (5h)", tasks: [
+          t("DSA", "45m: Spaced retrieval from mistake log (weakest DP/Graph problems)"),
+          t("AI", "90m: Capstone eval set (50+ cases) and CI regression gate"),
+          t("MOCK", "90m: DSA Mock #3 (2 unseen Mediums in 45m, think aloud) + rubric self-score"),
+          t("LLD", "30m: Workflow engine (DAG executor) in Python"),
+          t("BEH", "30m: AI-specific stories; send referrals; submit 2–3 warm-up applications to lower-priority companies"),
+          t("REV", "15m: Weekly review")
+        ]}
+      ]
+    },
+    {
+      id: "W11", label: "Week 11 (Gate 3)", phase: "Phase 3: Advanced + AI Design",
+      title: "Week 11: Family 14 Pt 2 (Design DS) + Weak-Family Repair | Conversational AI | Capstone Ship (Gate 3)",
+      meta: "DSA: ~10 problems (cumul. ~115 unique, ~280+ solves) · Deliverables: Capstone deployed + load test + demo",
+      days: [
+        { name: "Monday", tasks: [
+          t("DSA", "75m: 10m recall + Family 14 Pt 2: Insert Delete GetRandom O(1), Design Twitter, Snapshot Array"),
+          t("HLD", "60m: AI HLD — Conversational assistant at scale: sessions, context summarization, SSE/WS streaming, memory, rate limits, abuse"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Tuesday", tasks: [
+          t("DSA", "75m: 10m recall + Family 14 Pt 2: LFU Cache (or Underground System), Design Browser History, Number of Recent Calls"),
+          t("AI", "60m: Fine-tune vs RAG vs prompting framework; LoRA/PEFT, distillation, data flywheel, small-model routing; summarize 2 blogs"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Wednesday", tasks: [
+          t("DSA", "75m: Mistake-log repair #1: re-solve 3 problems from your weakest pattern family (timed, blank editor)"),
+          t("LLD", "60m: Guardrail pipeline (Chain of Responsibility), token-budget rate limiter, plugin architecture. Implement 2"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Thursday", tasks: [
+          t("DSA", "75m: Mistake-log repair #2: re-solve 3 problems from your second-weakest pattern family"),
+          t("AI", "60m: Capstone load test (Locust/k6); find bottleneck; optimize (caching/batching/concurrency); cost per 1k requests"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Friday", tasks: [
+          t("DSA", "75m: Matrix/Math sweep: Rotate Image, Spiral Matrix, Set Matrix Zeroes"),
+          t("HLD", "60m: AI HLD — Content moderation/guardrail pipeline, LLM recommendation re-ranking, privacy/compliance (residency, PII)"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Saturday (6h)", tasks: [
+          t("DSA", "120m: Blind Set #11 (two timed double-Medium sets: 45m each) + 30m post-mortem"),
+          t("MOCK", "120m: 60m Staff-style ambiguous mock ('Design AI customer-support platform for 10k enterprise tenants') + 60m recording review"),
+          t("AI", "120m: Deploy capstone + failure injection (kill worker, provider outage -> fallback) + final design doc")
+        ]},
+        { name: "Sunday (5h)", tasks: [
+          t("DSA", "45m: Final template speed-run (write 5 core templates from memory in 25m) + review mistake log"),
+          t("AI", "90m: 3-minute demo video; add capstone to portfolio index"),
+          t("MOCK", "90m: AI/HLD Mock #2 (new problem, 45m) + rubric self-score"),
+          t("LLD", "30m: Finish guardrail pipeline / plugin architecture"),
+          t("BEH", "30m: Leveling & negotiation research; list 8 Staff-level questions for interviewers"),
+          t("REV", "15m: Weekly review")
+        ]},
+        { name: "GATE 3 CHECK", isGate: true, tasks: [
+          t("GATE", "~115 unique DSA problems mastered across all 14 families; two blind double-Medium sets passed"),
+          t("GATE", "10+ HLD designs incl. 4+ AI system designs deliverable in 40–45m; 8+ LLD problems coded"),
+          t("GATE", "Capstone shipped (deployed, CI evals, tracing, load-test report, cost model, design doc, demo)"),
+          t("GATE", "10 behavioral stories mapped; Staff resume final; warm-up interviews scheduled")
+        ]}
+      ]
+    },
+    {
+      id: "W12", label: "Week 12", phase: "Phase 4: Simulation",
+      title: "Week 12: Full-Loop Mocks and Weak-Area Repair",
+      meta: "Weekday format: DSA 45m (1 mistake-log redo + 1 unseen Medium) + 90m mock/repair + 15m close-out",
+      days: [
+        { name: "Monday", tasks: [
+          t("DSA", "45m: 1 mistake-log redo + 1 unseen Medium"),
+          t("MOCK", "90m: HLD mock 45m (new problem) + feedback 30m + redo weakest section 15m"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Tuesday", tasks: [
+          t("DSA", "45m: 1 mistake-log redo + 1 unseen Medium"),
+          t("MOCK", "90m: AI system design mock 45m + feedback 30m + redo weakest section 15m"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Wednesday", tasks: [
+          t("DSA", "45m: 1 mistake-log redo + 1 unseen Medium"),
+          t("MOCK", "90m: LLD mock 45m (Python, working code) + feedback 30m + refactor 15m"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Thursday", tasks: [
+          t("DSA", "45m: 1 mistake-log redo + 1 unseen Medium"),
+          t("MOCK", "90m: Behavioral mock 45m with hard Staff follow-ups + refine stories 45m"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Friday", tasks: [
+          t("DSA", "45m: 1 mistake-log redo + 1 unseen Medium"),
+          t("REV", "90m: Weak-area day: targeted study + extra drill on lowest-scoring rubric area"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Saturday (6h)", tasks: [
+          t("MOCK", "Full-loop simulation (~5h w/ breaks): DSA 45m -> HLD 60m -> LLD 45m -> AI design 45m -> Behavioral 30m (record it)"),
+          t("REV", "45m: Self-score every round in Mock Rubrics tab")
+        ]},
+        { name: "Sunday (5h)", tasks: [
+          t("REV", "3h: Review Saturday loop; list top 5 gaps and fix each"),
+          t("REV", "1h: One-page cheat sheets: complexity, pattern recognition, HLD checklist, AI design checklist"),
+          t("BEH", "45m: Debrief any live interviews; update story bank"),
+          t("REV", "15m: Weekly review")
+        ]}
+      ]
+    },
+    {
+      id: "W13", label: "Week 13", phase: "Phase 4: Simulation",
+      title: "Week 13: Taper and Interview Readiness",
+      meta: "No new topics. ~2h weekdays (30–40m DSA warm-up + 60–90m review/drills).",
+      days: [
+        { name: "Monday", tasks: [
+          t("DSA", "Warm-up: 1 timed Medium + review 3 old mistakes"),
+          t("HLD", "Re-deliver 2 best designs out loud (40m each)"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Tuesday", tasks: [
+          t("DSA", "Warm-up: 1 timed Medium"),
+          t("AI", "Re-deliver RAG platform + agent platform designs; review eval & safety checklists"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Wednesday", tasks: [
+          t("DSA", "Warm-up: 1 timed Medium"),
+          t("LLD", "Code 1 classic from scratch in 40m; review pattern cheat sheet"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Thursday", tasks: [
+          t("DSA", "Warm-up: 1 timed Medium"),
+          t("BEH", "Rehearse top 6 stories aloud (3m each); polish intro & 'why Staff / why this company'"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Friday", tasks: [
+          t("DSA", "Light skim of mistake log & pattern cards only"),
+          t("MOCK", "Final mock: weakest round type (45m) + fix"),
+          t("REV", "15m Close-out")
+        ]},
+        { name: "Saturday", tasks: [
+          t("MOCK", "Final dress rehearsal (3 rounds, 3h)"),
+          t("REV", "45m: Logistics check (camera, mic, editor, whiteboard tool, recruiter schedules)")
+        ]},
+        { name: "Sunday", tasks: [
+          t("REV", "Rest; light skim of cheat sheets only (<= 1h)"),
+          t("REV", "15m: Weekly review & switch to post-plan cadence (1 DSA/day, 1 design/wk, 24h interview debriefs)")
+        ]}
+      ]
+    }
+  ];
+
+  const PATTERNS = [
+    {
+      id: "F1", name: "Family 1: Hashing", week: "Week 1",
+      prereq: "Build a simple HashMap with chaining in Python.",
+      triggers: "Pair/complement sums to K, duplicates, anagrams/grouping, frequency/top-K, subarray sum equals K (with negatives!).",
+      invariant: "Trade O(n) space for O(1) average lookup. For prefix-sum + map: prefix[j] - prefix[i] == k <=> prefix[i] == prefix[j] - k.",
+      pitfalls: "Forgetting counts[0] = 1; using Sliding Window when negatives exist; using mutable list as dict key (use tuple).",
+      code: `from collections import defaultdict
+
+def subarray_sum_equals_k(nums: list[int], k: int) -> int:
+    counts = defaultdict(int)
+    counts[0] = 1
+    prefix = ans = 0
+    for x in nums:
+        prefix += x
+        ans += counts[prefix - k]
+        counts[prefix] += 1
+    return ans`,
+      ladder: [
+        ["Worked", "Two Sum"], ["Worked", "Group Anagrams"], ["Worked", "Subarray Sum Equals K"],
+        ["Guided", "Contains Duplicate"], ["Guided", "Valid Anagram"],
+        ["Indep", "Top K Frequent Elements"], ["Indep", "Longest Consecutive Sequence"],
+        ["Disguised", "Valid Sudoku"], ["Disguised", "Encode & Decode Strings"]
+      ]
+    },
+    {
+      id: "F2", name: "Family 2: Scanning (Two Pointers & Sliding Window)", week: "Week 2",
+      prereq: "Comfortable with prefix sums & index bounds.",
+      triggers: "Sorted array pair/triplet sum, palindrome, contiguous subarray/substring, longest/shortest window, at most K distinct (non-negative).",
+      invariant: "Two Pointers: moving the limiting pointer cannot skip a better answer. Sliding Window: right expands; left shrinks only while constraint is violated.",
+      pitfalls: "Not deleting 0-count keys when checking len(freq); off-by-one (right - left + 1); duplicate skipping in 3Sum.",
+      code: `from collections import Counter
+
+def longest_window(s: str, k: int) -> int:
+    freq = Counter()
+    left = best = 0
+    for right, ch in enumerate(s):
+        freq[ch] += 1
+        while not is_valid(freq, right - left + 1, k):
+            freq[s[left]] -= 1
+            if freq[s[left]] == 0:
+                del freq[s[left]]
+            left += 1
+        best = max(best, right - left + 1)
+    return best`,
+      ladder: [
+        ["Worked", "3Sum"], ["Worked", "Longest Substring Without Repeating"],
+        ["Guided", "Valid Palindrome"], ["Guided", "Two Sum II"], ["Guided", "Best Time to Buy & Sell Stock"],
+        ["Indep", "Container With Most Water"], ["Indep", "Longest Repeating Char Replacement"], ["Indep", "Permutation in String"],
+        ["Stretch", "Trapping Rain Water"], ["Stretch", "Minimum Window Substring"]
+      ]
+    },
+    {
+      id: "F3", name: "Family 3: Stack & Monotonic Stack", week: "Week 2",
+      prereq: "Python list as stack (append/pop O(1)).",
+      triggers: "Matching brackets/nested structure, next greater/smaller element, days until warmer, histogram area, expression evaluation.",
+      invariant: "Monotonic stack holds unresolved indices in strictly inc/dec order. Breaking monotonicity resolves popped indices in O(1) amortized (O(n) total).",
+      pitfalls: "Storing values instead of indices; < vs <= on duplicates; forgetting sentinel 0 at end of histogram.",
+      code: `def next_greater(nums: list[int]) -> list[int]:
+    res = [0] * len(nums)
+    stack: list[int] = []
+    for i, x in enumerate(nums):
+        while stack and nums[stack[-1]] < x:
+            j = stack.pop()
+            res[j] = i - j
+        stack.append(i)
+    return res`,
+      ladder: [
+        ["Worked", "Daily Temperatures"], ["Guided", "Valid Parentheses"], ["Guided", "Min Stack"],
+        ["Indep", "Evaluate RPN"], ["Indep", "Car Fleet"],
+        ["Stretch", "Largest Rectangle in Histogram"], ["Stretch", "Sliding Window Maximum"]
+      ]
+    },
+    {
+      id: "F4", name: "Family 4: Binary Search & Binary Search on Answer", week: "Week 3",
+      prereq: "Understand monotonic predicates (False...False, True...True).",
+      triggers: "Sorted/rotated array, O(log n) required, 'minimize the maximum / maximize the minimum', min speed/capacity within D days.",
+      invariant: "True boundary always remains inside [lo, hi]. Each step strictly shrinks the interval.",
+      pitfalls: "Infinite loop with lo = mid unless mid = (lo + hi + 1)//2; wrong initial [lo, hi] bounds.",
+      code: `def first_true(lo: int, hi: int, feasible) -> int:
+    while lo < hi:
+        mid = lo + (hi - lo) // 2
+        if feasible(mid):
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo`,
+      ladder: [
+        ["Worked", "Koko Eating Bananas"], ["Guided", "Binary Search"], ["Guided", "Search a 2D Matrix"],
+        ["Guided", "Find First & Last Position"], ["Indep", "Find Min in Rotated Sorted Array"],
+        ["Indep", "Search in Rotated Sorted Array"], ["Indep", "Capacity To Ship Packages"]
+      ]
+    },
+    {
+      id: "F5", name: "Family 5: Linked List", week: "Week 3",
+      prereq: "Build a Doubly Linked List from scratch in Python.",
+      triggers: "In-place pointer rewiring, reverse list, cycle detection, midpoint in one pass, merge sorted lists.",
+      invariant: "Dummy head removes edge cases. Fast (2x) & slow (1x) pointers meet inside cycles and locate midpoint.",
+      pitfalls: "Losing curr.next before rewiring; leaving tail.next pointing forward (creating cycle); returning head instead of dummy.next.",
+      code: `def reverse_list(head):
+    prev, curr = None, head
+    while curr:
+        nxt = curr.next
+        curr.next = prev
+        prev, curr = curr, nxt
+    return prev`,
+      ladder: [
+        ["Worked", "Reverse Linked List"], ["Worked", "Linked List Cycle II"],
+        ["Guided", "Merge Two Sorted Lists"], ["Guided", "Remove Nth Node From End"],
+        ["Indep", "Reorder List"], ["Indep", "Copy List with Random Pointer"]
+      ]
+    },
+    {
+      id: "F6", name: "Family 6: Trees & Tries", week: "Week 4",
+      prereq: "Recursion call-stack frames; build a Trie from scratch.",
+      triggers: "Hierarchical data, depth/diameter/path sum, level-order BFS, BST ordering, LCA, prefix search/autocomplete.",
+      invariant: "Bottom-up DFS: children return subproblem info, parent combines. Top-down DFS: parent passes constraints (e.g. BST bounds).",
+      pitfalls: "Node count vs edge count; forgetting nonlocal; validating BST only against immediate children instead of (lo, hi).",
+      code: `def diameter_of_binary_tree(root) -> int:
+    best = 0
+    def height(node) -> int:
+        nonlocal best
+        if not node:
+            return 0
+        lh, rh = height(node.left), height(node.right)
+        best = max(best, lh + rh)
+        return 1 + max(lh, rh)
+    height(root)
+    return best`,
+      ladder: [
+        ["Worked", "Diameter of Binary Tree"], ["Worked", "Implement Trie"],
+        ["Guided", "Max Depth"], ["Guided", "Invert Binary Tree"], ["Guided", "Level Order Traversal"],
+        ["Indep", "Right Side View"], ["Indep", "Balanced Binary Tree"], ["Indep", "Validate BST"],
+        ["Indep", "Kth Smallest in BST"], ["Indep", "LCA of Binary Tree"],
+        ["Stretch", "Construct Preorder/Inorder"], ["Stretch", "Serialize & Deserialize"], ["Stretch", "Add & Search Words"]
+      ]
+    },
+    {
+      id: "F7", name: "Family 7: Heaps / Priority Queue", week: "Week 5",
+      prereq: "Build a Min-Heap (push, pop, heapify) in Python.",
+      triggers: "Top-K / Kth largest, merge K sorted lists, streaming median, repeatedly pick min/max, task scheduling.",
+      invariant: "Min-heap of size K keeps top-K largest in O(n log k). Two balanced heaps (max lo, min hi) expose median in O(1).",
+      pitfalls: "Python heapq is min-only (negate for max); uncomparable tuple tie-breakers (add unique index).",
+      code: `import heapq
+
+class MedianFinder:
+    def __init__(self):
+        self.lo, self.hi = [], []  # max-heap (negated), min-heap
+    def addNum(self, num: int) -> None:
+        heapq.heappush(self.lo, -num)
+        heapq.heappush(self.hi, -heapq.heappop(self.lo))
+        if len(self.hi) > len(self.lo):
+            heapq.heappush(self.lo, -heapq.heappop(self.hi))
+    def findMedian(self) -> float:
+        return float(-self.lo[0]) if len(self.lo) > len(self.hi) else (-self.lo[0] + self.hi[0]) / 2.0`,
+      ladder: [
+        ["Worked", "Find Median from Data Stream"], ["Guided", "Kth Largest Element"],
+        ["Guided", "K Closest Points"], ["Indep", "Task Scheduler"], ["Indep", "Merge k Sorted Lists"]
+      ]
+    },
+    {
+      id: "F8", name: "Family 8: Intervals & Sweep Line", week: "Week 5",
+      prereq: "Custom sorting with key=lambda.",
+      triggers: "Overlapping meetings/ranges, merge intervals, minimum rooms/arrows, free time.",
+      invariant: "Sort by start for merging/counting overlaps; sort by END time for max non-overlapping intervals.",
+      pitfalls: "Sorting by start when end-time greedy is needed; sweep-line tie-breaking at equal timestamps.",
+      code: `def merge(intervals: list[list[int]]) -> list[list[int]]:
+    intervals.sort(key=lambda x: x[0])
+    out = [intervals[0]]
+    for s, e in intervals[1:]:
+        if s <= out[-1][1]:
+            out[-1][1] = max(out[-1][1], e)
+        else:
+            out.append([s, e])
+    return out`,
+      ladder: [
+        ["Worked", "Merge Intervals"], ["Guided", "Insert Interval"],
+        ["Indep", "Non-overlapping Intervals"], ["Indep", "Meeting Rooms II"], ["Indep", "Min Arrows to Burst Balloons"]
+      ]
+    },
+    {
+      id: "F9", name: "Family 9: Graphs (BFS/DFS, Topo, Union-Find, Dijkstra, MST)", week: "Weeks 6–7",
+      prereq: "Build Union-Find (path compression + union by rank) from scratch.",
+      triggers: "Islands/grid, simultaneous spread (multi-source BFS), prerequisites (Topo), connected components (UF), weighted shortest path (Dijkstra), min cost connect all (MST).",
+      invariant: "BFS gives shortest path in unweighted graphs. Dijkstra greedily finalizes closest node when edge weights >= 0.",
+      pitfalls: "Marking visited on pop instead of push in BFS; missing stale-entry check in Dijkstra; using Dijkstra with negative edges.",
+      code: `import heapq
+
+def dijkstra(n: int, adj: list[list[tuple[int, int]]], src: int) -> list[int]:
+    dist = [float("inf")] * n
+    dist[src] = 0
+    pq = [(0, src)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d > dist[u]:
+            continue
+        for v, w in adj[u]:
+            if d + w < dist[v]:
+                dist[v] = d + w
+                heapq.heappush(pq, (dist[v], v))
+    return dist`,
+      ladder: [
+        ["Worked", "Rotting Oranges"], ["Worked", "Course Schedule II"], ["Worked", "Network Delay Time"],
+        ["Guided", "Number of Islands"], ["Guided", "Max Area of Island"], ["Guided", "Clone Graph"], ["Guided", "01 Matrix"],
+        ["Indep", "Pacific Atlantic"], ["Indep", "Word Ladder"], ["Indep", "Connected Components"],
+        ["Indep", "Redundant Connection"], ["Indep", "Accounts Merge"], ["Indep", "Is Graph Bipartite"], ["Indep", "Graph Valid Tree"],
+        ["Stretch", "Cheapest Flights Within K Stops"], ["Stretch", "Min Cost to Connect All Points"], ["Stretch", "Swim in Rising Water"]
+      ]
+    },
+    {
+      id: "F10", name: "Family 10: Backtracking", week: "Week 6",
+      prereq: "Recursion call-stack mastery.",
+      triggers: "Return ALL subsets / combinations / permutations / valid board placements; small n <= 20.",
+      invariant: "Explore decision tree via choose -> recurse -> unchoose. Sort + skip nums[i] == nums[i-1] when i > start to dedupe same level.",
+      pitfalls: "Appending path instead of path[:]; forgetting to pop/unmark visited.",
+      code: `def subsets_with_dup(nums: list[int]) -> list[list[int]]:
+    nums.sort()
+    res, path = [], []
+    def dfs(start: int):
+        res.append(path[:])
+        for i in range(start, len(nums)):
+            if i > start and nums[i] == nums[i - 1]:
+                continue
+            path.append(nums[i])
+            dfs(i + 1)
+            path.pop()
+    dfs(0)
+    return res`,
+      ladder: [
+        ["Worked", "Subsets II"], ["Guided", "Subsets"], ["Guided", "Combination Sum"],
+        ["Indep", "Permutations"], ["Indep", "Letter Combinations"], ["Indep", "Word Search"]
+      ]
+    },
+    {
+      id: "F11", name: "Family 11: Dynamic Programming (1-D, Knapsack, LIS, 2-D, String, State-Machine)", week: "Weeks 8–10",
+      prereq: "Recursion + memoization (@lru_cache).",
+      triggers: "Number of ways, min/max cost or score, can we partition/reach, overlapping subproblems where greedy fails.",
+      invariant: "0/1 Knapsack iterates capacity BACKWARDS (each item once). Unbounded Knapsack iterates FORWARDS. Always define dp(state) in English first.",
+      pitfalls: "Wrong loop direction in knapsack; confusing combination vs permutation loop order; 0-indexed vs 1-indexed string tables.",
+      code: `def can_partition(nums: list[int]) -> bool:
+    total = sum(nums)
+    if total % 2:
+        return False
+    target = total // 2
+    dp = [False] * (target + 1)
+    dp[0] = True
+    for x in nums:
+        for s in range(target, x - 1, -1):
+            dp[s] = dp[s] or dp[s - x]
+    return dp[target]`,
+      ladder: [
+        ["Guided", "Climbing Stairs"], ["Guided", "House Robber"], ["Indep", "House Robber II"], ["Indep", "Decode Ways"],
+        ["Worked", "Coin Change"], ["Indep", "Coin Change II"], ["Worked", "Partition Equal Subset Sum"], ["Indep", "Target Sum"],
+        ["Indep", "Max Product Subarray"], ["Indep", "LIS"], ["Indep", "Unique Paths"], ["Indep", "Min Path Sum"],
+        ["Worked", "LCS"], ["Indep", "Edit Distance"], ["Indep", "Longest Palindromic Substring"],
+        ["Indep", "Palindromic Substrings"], ["Indep", "Stock with Cooldown"], ["Indep", "Word Break"]
+      ]
+    },
+    {
+      id: "F12", name: "Family 12: Greedy", week: "Week 10",
+      prereq: "Test for counterexamples before trusting greedy (otherwise use DP).",
+      triggers: "Min jumps / reachability, circular tour, partition labels, interval scheduling.",
+      invariant: "Exchange argument: replacing any optimal solution's choice with the greedy choice never makes it worse.",
+      pitfalls: "Assuming greedy works without testing a small counterexample (e.g., coins [1,3,4] for 6).",
+      code: `def jump(nums: list[int]) -> int:
+    jumps = cur_end = farthest = 0
+    for i in range(len(nums) - 1):
+        farthest = max(farthest, i + nums[i])
+        if i == cur_end:
+            jumps += 1
+            cur_end = farthest
+    return jumps`,
+      ladder: [
+        ["Worked", "Jump Game II"], ["Guided", "Jump Game"], ["Guided", "Maximum Subarray"],
+        ["Indep", "Gas Station"], ["Indep", "Hand of Straights"], ["Indep", "Partition Labels"]
+      ]
+    },
+    {
+      id: "F13", name: "Family 13: Bit Manipulation", week: "Week 10",
+      prereq: "Binary representation & XOR truth table.",
+      triggers: "Single unique number, missing number in O(1) space, count set bits, power of 2.",
+      invariant: "x ^ x = 0, x ^ 0 = x. x & (x - 1) clears the lowest set bit.",
+      pitfalls: "Operator precedence in Python (& and ^ bind looser than == — always parenthesize!).",
+      code: `def hamming_weight(n: int) -> int:
+    cnt = 0
+    while n:
+        n &= n - 1
+        cnt += 1
+    return cnt`,
+      ladder: [
+        ["Guided", "Single Number"], ["Guided", "Number of 1 Bits"],
+        ["Indep", "Counting Bits"], ["Indep", "Missing Number"], ["Indep", "Reverse Bits"]
+      ]
+    },
+    {
+      id: "F14", name: "Family 14: Design-a-Data-Structure", week: "Weeks 5 & 11",
+      prereq: "HashMap + Doubly Linked List + bisect.",
+      triggers: "Design a class supporting O(1) or O(log n) operations (cache, random set, versioned store).",
+      invariant: "Pair two structures: HashMap + DLL (LRU), HashMap + Array swap-with-last (O(1) random delete), HashMap + sorted timestamps (bisect).",
+      pitfalls: "Forgetting to update map index after swap-with-last delete; edge cases when deleting the last element.",
+      code: `import random
+
+class RandomizedSet:
+    def __init__(self):
+        self.arr, self.pos = [], {}
+    def insert(self, val: int) -> bool:
+        if val in self.pos: return False
+        self.pos[val] = len(self.arr)
+        self.arr.append(val)
+        return True
+    def remove(self, val: int) -> bool:
+        if val not in self.pos: return False
+        idx, last = self.pos[val], self.arr[-1]
+        self.arr[idx], self.pos[last] = last, idx
+        self.arr.pop(); del self.pos[val]
+        return True
+    def getRandom(self) -> int:
+        return random.choice(self.arr)`,
+      ladder: [
+        ["Worked", "LRU Cache"], ["Guided", "Time Based KV Store"], ["Guided", "Insert Delete GetRandom O(1)"],
+        ["Indep", "Design Twitter"], ["Indep", "Snapshot Array"], ["Indep", "Design Browser History"],
+        ["Indep", "Number of Recent Calls"], ["Stretch", "LFU Cache"]
+      ]
+    }
+  ];
+
+  const RUBRICS = {
+    DSA: ["Clarifies requirements & examples", "Proposes brute force then optimizes (BUD)", "Names pattern & invariant clearly", "Correct time & space complexity", "Clean, bug-free Python code", "Tests edge cases unprompted & narrates"],
+    HLD: ["Requirements & scope (functional + NFR)", "Back-of-envelope estimation", "API & data model", "High-level architecture diagram", "Deep dives with explicit trade-offs", "Failure modes, scaling & evolution", "Cost, operability & Staff leadership lens"],
+    LLD: ["Clear entities & responsibilities", "Patterns used for a reason (not by default)", "Extensibility & clean interfaces", "Concurrency & error handling", "Working, readable Python code", "Unit tests & edge cases"],
+    AI: ["Problem framing (is an LLM needed?)", "Data & retrieval design (chunking/hybrid/ACL)", "Model choice, routing & serving trade-offs", "Eval strategy (offline golden + online)", "Safety, guardrails & prompt-injection defense", "Latency, throughput & cost model", "Observability, fallback & tenancy/privacy"],
+    BEH: ["Clear situation & your specific role", "Decisions & trade-offs explained", "Measurable impact & scope", "Reflection & learning", "Staff signals (ambiguity, cross-team influence, mentoring)"]
+  };
+
+  // State management
+  const defaultState = () => ({
+    theme: "dark",
+    activeWeek: "D0",
+    checked: {},       // taskKey -> true
+    ladders: {},       // patternId_idx -> true
+    meta: {},          // startDate, targetWindow, ...
+    dashboard: {},     // weekId -> { hours, dsa, hld, mocks, notes }
+    mistakes: [],      // [{ id, date, topic, wrong, fix, r1, r3, r7, r21 }]
+    mocks: []          // [{ id, date, type, topic, scores, avg }]
+  });
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      return { ...defaultState(), ...JSON.parse(raw) };
+    } catch {
+      return defaultState();
+    }
+  }
+
+  let state = loadState();
+  let filterTrack = "ALL";
+  let filterStatus = "ALL";
+  let searchQuery = "";
+  let currentScores = {};
+
+  function saveState(msg) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (msg) showToast(msg);
+    } catch (e) {
+      alert("Could not save to localStorage: " + e.message);
+    }
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 1600);
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme || "dark");
+    document.getElementById("themeToggle").textContent = state.theme === "dark" ? "Light Mode" : "Dark Mode";
+  }
+
+  function taskKey(weekId, dayIdx, taskIdx) {
+    return `${weekId}_d${dayIdx}_t${taskIdx}`;
+  }
+
+  function computeWeekStats(w) {
+    let total = 0, done = 0;
+    w.days.forEach((d, di) => d.tasks.forEach((_, ti) => {
+      total++;
+      if (state.checked[taskKey(w.id, di, ti)]) done++;
+    }));
+    return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+  }
+
+  function computeOverallStats() {
+    let total = 0, done = 0;
+    WEEKS.forEach(w => {
+      const s = computeWeekStats(w);
+      total += s.total; done += s.done;
+    });
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById("overallPct").textContent = pct + "%";
+    document.getElementById("overallBar").style.width = pct + "%";
+    document.getElementById("overallCount").textContent = `${done}/${total}`;
+    return { total, done, pct };
+  }
+
+  function renderWeekNav() {
+    const nav = document.getElementById("weekNav");
+    nav.innerHTML = "";
+    const showAllItem = document.createElement("div");
+    showAllItem.className = "week-nav-item" + (state.activeWeek === "ALL" ? " active" : "");
+    showAllItem.innerHTML = `<span>All Weeks</span><span class="pct">13w</span>`;
+    showAllItem.onclick = () => { state.activeWeek = "ALL"; saveState(); renderTracker(); };
+    nav.appendChild(showAllItem);
+
+    WEEKS.forEach(w => {
+      const s = computeWeekStats(w);
+      const item = document.createElement("div");
+      item.className = "week-nav-item" + (state.activeWeek === w.id ? " active" : "");
+      item.innerHTML = `<span>${w.label}</span><span class="pct ${s.pct === 100 ? 'done' : ''}">${s.pct}%</span>`;
+      item.onclick = () => { state.activeWeek = w.id; saveState(); renderTracker(); };
+      nav.appendChild(item);
+    });
+  }
+
+  function renderTracker() {
+    computeOverallStats();
+    renderWeekNav();
+    const container = document.getElementById("trackerContent");
+    container.innerHTML = "";
+    const q = searchQuery.trim().toLowerCase();
+    const weeksToRender = (state.activeWeek === "ALL" || q) ? WEEKS : WEEKS.filter(w => w.id === state.activeWeek);
+
+    let shownCount = 0;
+    weeksToRender.forEach(w => {
+      const s = computeWeekStats(w);
+      const card = document.createElement("div");
+      card.className = "card";
+
+      let daysHtml = "";
+      let weekHasVisible = false;
+
+      w.days.forEach((d, di) => {
+        const visibleTasks = [];
+        d.tasks.forEach((task, ti) => {
+          const key = taskKey(w.id, di, ti);
+          const isChecked = !!state.checked[key];
+          if (filterTrack !== "ALL" && task.track !== filterTrack) return;
+          if (filterStatus === "TODO" && isChecked) return;
+          if (filterStatus === "DONE" && !isChecked) return;
+          if (q && !task.text.toLowerCase().includes(q) && !w.title.toLowerCase().includes(q)) return;
+          visibleTasks.push({ task, ti, key, isChecked });
+        });
+        if (!visibleTasks.length) return;
+        weekHasVisible = true;
+        shownCount += visibleTasks.length;
+
+        const rows = visibleTasks.map(({ task, key, isChecked }) => `
+          <label class="task-row ${isChecked ? 'checked' : ''}" data-key="${key}">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} data-task-key="${key}" />
+            <span class="task-text"><span class="badge b-${task.track}">${task.track}</span>${escapeHtml(task.text)}</span>
+          </label>
+        `).join("");
+
+        daysHtml += `<div class="day-block"><div class="day-title ${d.isGate ? 'gate' : ''}">${escapeHtml(d.name)}</div>${rows}</div>`;
+      });
+
+      if (!weekHasVisible) return;
+
+      card.innerHTML = `
+        <div class="week-header">
+          <div>
+            <div class="muted" style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.05em">${escapeHtml(w.phase)}</div>
+            <h2>${escapeHtml(w.title)}</h2>
+            <div class="week-meta">${escapeHtml(w.meta)}</div>
+          </div>
+          <div class="week-progress-box">
+            <div class="num">${s.done} / ${s.total} (${s.pct}%)</div>
+            <div class="progress-bar-mini" style="width:130px;margin-top:5px"><div style="width:${s.pct}%"></div></div>
+          </div>
+        </div>
+        ${daysHtml}
+      `;
+      container.appendChild(card);
+    });
+
+    if (!shownCount) {
+      container.innerHTML = `<div class="card muted">No tasks match the current search/filter.</div>`;
+    }
+
+    container.querySelectorAll("input[data-task-key]").forEach(cb => {
+      cb.addEventListener("change", () => {
+        const k = cb.getAttribute("data-task-key");
+        if (cb.checked) state.checked[k] = true;
+        else delete state.checked[k];
+        saveState("Progress saved");
+        renderTracker();
+      });
+    });
+  }
+
+  function renderHandbook() {
+    const container = document.getElementById("handbookContent");
+    container.innerHTML = "";
+    let totalL = 0, doneL = 0;
+
+    PATTERNS.forEach((p, pi) => {
+      let pDone = 0;
+      p.ladder.forEach((_, li) => {
+        totalL++;
+        if (state.ladders[`${p.id}_${li}`]) { doneL++; pDone++; }
+      });
+
+      const card = document.createElement("div");
+      card.className = "pattern-card" + (pi === 0 ? " open" : "");
+      const ladderHtml = p.ladder.map(([tier, prob], li) => {
+        const lk = `${p.id}_${li}`;
+        const chk = !!state.ladders[lk];
+        return `<label class="ladder-chip ${chk ? 'checked' : ''}"><input type="checkbox" data-ladder="${lk}" ${chk ? 'checked' : ''} /><span class="tier-tag">${tier}</span><span>${escapeHtml(prob)}</span></label>`;
+      }).join("");
+
+      card.innerHTML = `
+        <div class="pattern-head">
+          <div>
+            <h3>${escapeHtml(p.name)}</h3>
+            <div class="muted" style="font-size:0.78rem">${p.week} · Ladder: ${pDone}/${p.ladder.length} solved</div>
+          </div>
+          <span class="badge b-DSA">${p.id}</span>
+        </div>
+        <div class="pattern-body">
+          <div class="pattern-grid">
+            <div class="info-box"><h4>Trigger Phrases</h4><div>${escapeHtml(p.triggers)}</div></div>
+            <div class="info-box"><h4>Core Invariant (Why it works)</h4><div>${escapeHtml(p.invariant)}</div></div>
+            <div class="info-box"><h4>Prerequisite</h4><div>${escapeHtml(p.prereq)}</div></div>
+            <div class="info-box"><h4>Common Pitfalls</h4><div>${escapeHtml(p.pitfalls)}</div></div>
+          </div>
+          <pre><button class="copy-btn" data-copy="${p.id}">Copy</button><code>${escapeHtml(p.code)}</code></pre>
+          <div class="muted" style="font-size:0.76rem;text-transform:uppercase;font-weight:700;margin-top:8px">Problem Ladder (tick as you master each)</div>
+          <div class="ladder-list">${ladderHtml}</div>
+        </div>
+      `;
+
+      card.querySelector(".pattern-head").addEventListener("click", () => card.classList.toggle("open"));
+      card.querySelector(".copy-btn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        navigator.clipboard?.writeText(p.code);
+        showToast("Template copied");
+      });
+      card.querySelectorAll("input[data-ladder]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const lk = cb.getAttribute("data-ladder");
+          if (cb.checked) state.ladders[lk] = true;
+          else delete state.ladders[lk];
+          saveState("Ladder updated");
+          cb.closest(".ladder-chip").classList.toggle("checked", cb.checked);
+          updateLadderStats();
+        });
+      });
+
+      container.appendChild(card);
+    });
+
+    document.getElementById("ladderStats").textContent = `Problem ladder progress: ${doneL} / ${totalL} (${totalL ? Math.round(doneL/totalL*100) : 0}%)`;
+  }
+
+  function updateLadderStats() {
+    let totalL = 0, doneL = 0;
+    PATTERNS.forEach(p => p.ladder.forEach((_, li) => {
+      totalL++;
+      if (state.ladders[`${p.id}_${li}`]) doneL++;
+    }));
+    document.getElementById("ladderStats").textContent = `Problem ladder progress: ${doneL} / ${totalL} (${totalL ? Math.round(doneL/totalL*100) : 0}%)`;
+  }
+
+  function renderOverview() {
+    const overall = computeOverallStats();
+    let totalL = 0, doneL = 0;
+    PATTERNS.forEach(p => p.ladder.forEach((_, li) => { totalL++; if (state.ladders[`${p.id}_${li}`]) doneL++; }));
+
+    document.getElementById("statGrid").innerHTML = `
+      <div class="stat-card"><div class="label">Overall Checklist</div><div class="val">${overall.pct}%</div><div class="muted">${overall.done} / ${overall.total} items</div></div>
+      <div class="stat-card"><div class="label">DSA Pattern Ladders</div><div class="val">${doneL} / ${totalL}</div><div class="muted">14 pattern families</div></div>
+      <div class="stat-card"><div class="label">Mistake Log Entries</div><div class="val">${state.mistakes.length}</div><div class="muted">Spaced retrieval active</div></div>
+      <div class="stat-card"><div class="label">Mocks Logged</div><div class="val">${state.mocks.length}</div><div class="muted">Scored with rubrics</div></div>
+    `;
+
+    document.querySelectorAll("input[data-meta]").forEach(inp => {
+      const k = inp.getAttribute("data-meta");
+      inp.value = state.meta[k] || "";
+      inp.oninput = () => { state.meta[k] = inp.value; saveState(); };
+    });
+
+    const tbody = document.getElementById("dashboardRows");
+    tbody.innerHTML = "";
+    WEEKS.filter(w => w.id !== "D0").forEach(w => {
+      const s = computeWeekStats(w);
+      const rowData = state.dashboard[w.id] || {};
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${w.label}</strong></td>
+        <td>${s.done}/${s.total} (${s.pct}%)</td>
+        <td><input class="inline-input" style="width:72px" data-d="${w.id}" data-f="hours" value="${escapeAttr(rowData.hours || '')}" placeholder="23.5" /></td>
+        <td><input class="inline-input" style="width:65px" data-d="${w.id}" data-f="dsa" value="${escapeAttr(rowData.dsa || '')}" placeholder="10" /></td>
+        <td><input class="inline-input" style="width:65px" data-d="${w.id}" data-f="hld" value="${escapeAttr(rowData.hld || '')}" placeholder="1" /></td>
+        <td><input class="inline-input" style="width:65px" data-d="${w.id}" data-f="mocks" value="${escapeAttr(rowData.mocks || '')}" placeholder="1" /></td>
+        <td><input class="inline-input" data-d="${w.id}" data-f="notes" value="${escapeAttr(rowData.notes || '')}" placeholder="Notes / gate outcome..." /></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    tbody.querySelectorAll("input[data-d]").forEach(inp => {
+      inp.addEventListener("input", () => {
+        const wid = inp.getAttribute("data-d");
+        const f = inp.getAttribute("data-f");
+        state.dashboard[wid] = state.dashboard[wid] || {};
+        state.dashboard[wid][f] = inp.value;
+        saveState();
+      });
+    });
+  }
+
+  function renderMistakes() {
+    const tbody = document.getElementById("mistakeRows");
+    tbody.innerHTML = "";
+    if (!state.mistakes.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="muted">No entries yet. Click "+ Add Entry" whenever a problem or design needs a hint.</td></tr>`;
+      return;
+    }
+    state.mistakes.forEach((m, idx) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input class="inline-input" data-mi="${idx}" data-mf="date" value="${escapeAttr(m.date)}" /></td>
+        <td><input class="inline-input" data-mi="${idx}" data-mf="topic" value="${escapeAttr(m.topic)}" placeholder="e.g. Subarray Sum K" /></td>
+        <td><textarea class="inline-input" rows="2" data-mi="${idx}" data-mf="wrong" placeholder="Pattern missed, edge case, bug...">${escapeHtml(m.wrong)}</textarea></td>
+        <td><textarea class="inline-input" rows="2" data-mi="${idx}" data-mf="fix" placeholder="Key invariant / fix...">${escapeHtml(m.fix)}</textarea></td>
+        <td>
+          <label style="margin-right:6px"><input type="checkbox" data-mi="${idx}" data-mc="r1" ${m.r1 ? 'checked' : ''} /> +1d</label>
+          <label style="margin-right:6px"><input type="checkbox" data-mi="${idx}" data-mc="r3" ${m.r3 ? 'checked' : ''} /> +3d</label><br/>
+          <label style="margin-right:6px"><input type="checkbox" data-mi="${idx}" data-mc="r7" ${m.r7 ? 'checked' : ''} /> +7d</label>
+          <label><input type="checkbox" data-mi="${idx}" data-mc="r21" ${m.r21 ? 'checked' : ''} /> +21d</label>
+        </td>
+        <td><button class="btn danger" data-del-m="${idx}">Del</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    tbody.querySelectorAll("[data-mf]").forEach(el => {
+      el.addEventListener("input", () => {
+        state.mistakes[+el.getAttribute("data-mi")][el.getAttribute("data-mf")] = el.value;
+        saveState();
+      });
+    });
+    tbody.querySelectorAll("[data-mc]").forEach(el => {
+      el.addEventListener("change", () => {
+        state.mistakes[+el.getAttribute("data-mi")][el.getAttribute("data-mc")] = el.checked;
+        saveState("Re-solve saved");
+      });
+    });
+    tbody.querySelectorAll("[data-del-m]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mistakes.splice(+btn.getAttribute("data-del-m"), 1);
+        saveState("Entry deleted");
+        renderMistakes();
+      });
+    });
+  }
+
+  function renderRubrics() {
+    const type = document.getElementById("rubricType").value;
+    const list = RUBRICS[type];
+    currentScores = {};
+    const container = document.getElementById("rubricCriteria");
+    container.innerHTML = `<table><thead><tr><th>Criterion</th><th style="width:150px">Score (1–4)</th></tr></thead><tbody>` +
+      list.map((c, i) => `<tr><td>${escapeHtml(c)}</td><td><div class="score-btns" data-ci="${i}">` +
+        [1,2,3,4].map(n => `<button class="score-btn" data-val="${n}">${n}</button>`).join("") +
+        `</div></td></tr>`).join("") + `</tbody></table>`;
+
+    container.querySelectorAll(".score-btns").forEach(grp => {
+      const ci = +grp.getAttribute("data-ci");
+      grp.querySelectorAll(".score-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          grp.querySelectorAll(".score-btn").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          currentScores[ci] = +b.getAttribute("data-val");
+        });
+      });
+    });
+
+    const hist = document.getElementById("mockHistory");
+    if (!state.mocks.length) {
+      hist.innerHTML = `<div class="muted">No mocks logged yet.</div>`;
+    } else {
+      hist.innerHTML = `<table><thead><tr><th>Date</th><th>Type</th><th>Topic</th><th>Avg Score</th><th></th></tr></thead><tbody>` +
+        state.mocks.map((m, i) => `<tr><td>${escapeHtml(m.date)}</td><td><span class="badge b-${m.type === 'BEH' ? 'BEH' : m.type}">${m.type}</span></td><td>${escapeHtml(m.topic)}</td><td><strong>${m.avg} / 4.0</strong></td><td><button class="btn danger" data-del-mk="${i}">Del</button></td></tr>`).join("") +
+        `</tbody></table>`;
+      hist.querySelectorAll("[data-del-mk]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.mocks.splice(+btn.getAttribute("data-del-mk"), 1);
+          saveState("Mock removed");
+          renderRubrics();
+        });
+      });
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function escapeAttr(str) {
+    return escapeHtml(str);
+  }
+
+  // Event wiring
+  document.querySelectorAll("#mainTabs .tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll("#mainTabs .tab").forEach(x => x.classList.remove("active"));
+      document.querySelectorAll(".view").forEach(x => x.classList.remove("active"));
+      tab.classList.add("active");
+      const v = tab.getAttribute("data-view");
+      document.getElementById("view-" + v).classList.add("active");
+      if (v === "overview") renderOverview();
+      if (v === "mistakes") renderMistakes();
+      if (v === "rubrics") renderRubrics();
+    });
+  });
+
+  document.getElementById("taskSearch").addEventListener("input", e => {
+    searchQuery = e.target.value;
+    renderTracker();
+  });
+
+  document.querySelectorAll("#trackFilters .pill").forEach(p => {
+    p.addEventListener("click", () => {
+      document.querySelectorAll("#trackFilters .pill").forEach(x => x.classList.remove("active"));
+      p.classList.add("active");
+      filterTrack = p.getAttribute("data-track");
+      renderTracker();
+    });
+  });
+
+  document.querySelectorAll("#statusFilters .pill").forEach(p => {
+    p.addEventListener("click", () => {
+      document.querySelectorAll("#statusFilters .pill").forEach(x => x.classList.remove("active"));
+      p.classList.add("active");
+      filterStatus = p.getAttribute("data-status");
+      renderTracker();
+    });
+  });
+
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyTheme();
+    saveState();
+  });
+
+  document.getElementById("expandAllPatterns").addEventListener("click", () => {
+    document.querySelectorAll(".pattern-card").forEach(c => c.classList.add("open"));
+  });
+  document.getElementById("collapseAllPatterns").addEventListener("click", () => {
+    document.querySelectorAll(".pattern-card").forEach(c => c.classList.remove("open"));
+  });
+
+  document.getElementById("addMistakeBtn").addEventListener("click", () => {
+    const today = new Date().toISOString().slice(0, 10);
+    state.mistakes.unshift({ id: Date.now(), date: today, topic: "", wrong: "", fix: "", r1: false, r3: false, r7: false, r21: false });
+    saveState("Row added");
+    renderMistakes();
+  });
+
+  document.getElementById("rubricType").addEventListener("change", renderRubrics);
+  document.getElementById("saveMockBtn").addEventListener("click", () => {
+    const type = document.getElementById("rubricType").value;
+    const topic = document.getElementById("rubricTopic").value.trim() || "(Untitled)";
+    const vals = Object.values(currentScores);
+    if (!vals.length) { showToast("Click scores (1–4) first"); return; }
+    const avg = (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2);
+    state.mocks.unshift({ id: Date.now(), date: new Date().toISOString().slice(0, 10), type, topic, scores: currentScores, avg });
+    document.getElementById("rubricTopic").value = "";
+    saveState("Mock saved");
+    renderRubrics();
+  });
+
+  document.getElementById("exportBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `staff-ai-prep-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    showToast("Backup exported");
+  });
+
+  document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
+  document.getElementById("importFile").addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        state = { ...defaultState(), ...parsed };
+        saveState("Backup imported");
+        applyTheme();
+        renderTracker();
+        renderHandbook();
+        renderOverview();
+      } catch {
+        alert("Invalid JSON backup file.");
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (!confirm("Reset ALL checked items, mistake log, and mock scores in localStorage?")) return;
+    state = defaultState();
+    saveState("All progress reset");
+    applyTheme();
+    renderTracker();
+    renderHandbook();
+    renderOverview();
+    renderMistakes();
+    renderRubrics();
+  });
+
+  // Initial render
+  applyTheme();
+  renderTracker();
+  renderHandbook();
+  renderRubrics();
+})();
+</script>
+</body>
+</html>
